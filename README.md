@@ -22,6 +22,26 @@ The first paper proves sphere purity away from mixed characteristic (0, 2) and r
 
 Assuming strict log resolution for arithmetic schemes, the authors prove absolute purity for integral motivic cohomology along closed immersions of regular Noetherian schemes. They give two proofs, one using the coniveau spectral sequence and the other using deformation to the normal cone. They deduce purity for the motivic sphere after inverting 2 and integral sphere purity away from mixed characteristic (0, 2).
 
+[Two-paper collection on motivic sphere purity](https://www.timfeng.com/research/absolute-purity-motivic-sphere)
+
+## How the conjecture arose
+
+For a closed immersion $i: Z \hookrightarrow X$ of regular Noetherian schemes with normal bundle $N_i$, the conjecture says the canonical map $\mathrm{Th}(-N_i)\otimes i^*\mathbf{1}_X\to i^!\mathbf{1}_X$ is an equivalence. Thus the normal bundle determines the exceptional inverse image of the sphere along $Z$.
+
+Grothendieck’s conjecture in SGA 5 asked how étale cohomology detects a regular closed subscheme. For torsion coefficients invertible on the base, Gabber proved that a regular immersion of codimension c gives a degree shift by 2c and a Tate twist by c in the Gysin isomorphism. This supplied the arithmetic model for absolute purity. [The history of SGA 5](https://comptes-rendus.academie-sciences.fr/mathematique/articles/10.5802/crmath.841/)
+
+Morel and Voevodsky’s homotopy purity theorem (1999) gives a geometric picture. When Z and X are smooth over a common base, collapsing the complement of Z in X gives the Thom space of the normal bundle. Déglise’s Conjecture B asks for the stable sphere analogue for regular closed pairs, including arithmetic pairs that do not share such a smooth base. Déglise, Jin and Khan constructed the canonical map using motivic fundamental classes. [Morel–Voevodsky](https://numdam.org/item/PMIHES_1999__90__45_0/) · [Déglise, Conjecture B](https://arxiv.org/pdf/1111.4203#page=22) · [Déglise–Jin–Khan](https://arxiv.org/abs/1805.05920)
+
+Déglise, Fasel, Jin and Khan established absolute purity for the rational motivic sphere (2021). In November 2026, Jin proved sphere purity after inverting the residue characteristics. At a point of residue characteristic p, that result allows division by p. The integral conjecture asks for the same equivalence while retaining the p-primary information. [The rational sphere](https://arxiv.org/abs/2005.10147) · [Jin, away from the characteristic](https://arxiv.org/abs/2611.41079)
+
+## The strict log resolution hypothesis
+
+Hypothesis 1.1 concerns an integral excellent Noetherian scheme P and a nowhere dense closed boundary B containing its singular locus. At every point of B with residue characteristic p > 0, assume the residue field k is F-finite, meaning that k has finite degree over its subfield of pth powers. The hypothesis gives a projective birational map Y → P that is an isomorphism off B. The scheme Y is regular, and the reduced inverse image of B is a strict normal-crossings divisor: locally its branches are cut out by distinct regular parameters. [Paper I, Hypothesis 1.1](https://www.timfeng.com/research/motivic-absolute-purity/paper-v1.pdf#page=2)
+
+On December 6, 2026, Bhargav Bhatt and János Kollár released an anonymous Lean development on resolution of singularities. They reported that the code compiled and cautioned that the LLM-generated expositions might not faithfully describe the formal statements. Section 2 of the overview names strictLogResolutionTheorem as Theorem A and defines strict log resolution in Definition 2.1.4. The two working drafts take the geometric resolution statement as a hypothesis throughout. [Bhatt and Kollár’s release notice](https://www.math.ias.edu/~bhatt/resolutions/) · [Resolution Lean overview, §2](https://www.math.ias.edu/~bhatt/resolutions/overview.pdf#page=17)
+
+In the first paper, resolution supplies regular models on which cohomology with support can be computed along the boundary. In the second, Lemma 6.1 uses the characteristic-2 case in its valuation argument. The resulting η-completeness theorem for the mod-2 Moore spectrum meets the criterion in Proposition 9.3 of the first paper. Corollary 6.4 then gives integral sphere purity for every closed immersion of regular Noetherian schemes under the stated hypothesis. [Paper I, Proposition 9.3](https://www.timfeng.com/research/motivic-absolute-purity/paper-v1.pdf#page=13) · [Paper II, Lemma 6.1](https://www.timfeng.com/research/motivic-moore-specialization/paper-v1.pdf#page=7) · [Paper II, Corollary 6.4](https://www.timfeng.com/research/motivic-moore-specialization/paper-v1.pdf#page=9)
+
 ## Reading guide
 
 - [Theorems A and B, p. 2](https://www.timfeng.com/research/motivic-absolute-purity/paper-v1.pdf#page=2). The resolution hypothesis and the two main purity statements.

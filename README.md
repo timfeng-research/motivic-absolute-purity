@@ -9,11 +9,18 @@ Working draft · Version 1 · December 7, 2026 · 22 pages
 
 [Paper page](https://www.timfeng.com/research/motivic-absolute-purity) · [PDF](https://github.com/timfeng-research/motivic-absolute-purity/releases/download/v1/paper-v1.pdf) · [LaTeX source](https://github.com/timfeng-research/motivic-absolute-purity/releases/download/v1/source-v1.zip) · [Version 1 release](https://github.com/timfeng-research/motivic-absolute-purity/releases/tag/v1)
 
-## Overview
+## Integral absolute purity for the motivic sphere
+
+**Together, these two papers prove the integral absolute purity conjecture for the motivic sphere under strict log resolution. For every closed immersion of regular Noetherian schemes, the canonical purity map for the integral sphere is an equivalence.**
+
+The first paper proves sphere purity away from mixed characteristic (0, 2) and reduces the remaining case to η-completeness of the mod-2 Moore spectrum. The second paper establishes that completeness and applies the reduction.
+
+1. [*Integral motivic cohomology and the absolute purity conjecture for the sphere*](https://www.timfeng.com/research/motivic-absolute-purity) — [Theorem B, p. 2](https://www.timfeng.com/research/motivic-absolute-purity/paper-v1.pdf#page=2) and [Proposition 9.3, p. 13](https://www.timfeng.com/research/motivic-absolute-purity/paper-v1.pdf#page=13).
+2. [*Specialization of the mod-2 motivic Moore spectrum in mixed characteristic (0,2) and absolute purity*](https://www.timfeng.com/research/motivic-moore-specialization) — [Theorem 6.3 and Corollary 6.4, p. 9](https://www.timfeng.com/research/motivic-moore-specialization/paper-v1.pdf#page=9).
+
+## Integral motivic cohomology
 
 Assuming strict log resolution for arithmetic schemes, the authors prove absolute purity for integral motivic cohomology along closed immersions of regular Noetherian schemes. They give two proofs, one using the coniveau spectral sequence and the other using deformation to the normal cone. They deduce purity for the motivic sphere after inverting 2 and integral sphere purity away from mixed characteristic (0, 2).
-
-In mixed characteristic (0, 2), the paper reduces the remaining case to an η-inverted mod-2 purity statement along components of a special fiber. The full sphere conclusion uses Theorem 6.3 of the companion working draft by Feng and Yin, *Specialization of the mod-2 motivic Moore spectrum in mixed characteristic (0, 2) and absolute purity*, under the same resolution hypothesis.
 
 ## Reading guide
 

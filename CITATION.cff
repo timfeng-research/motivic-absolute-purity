@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the version of the working draft you used."
+title: "Integral motivic cohomology and the absolute purity conjecture for the sphere"
+authors:
+  - family-names: Feng
+    given-names: Mengzhudong
+    affiliation: Instanton AI
+    email: research@timfeng.com
+  - family-names: Yin
+    given-names: Haoran
+    affiliation: University of Illinois Urbana-Champaign
+    email: hy42@illinois.edu
+version: "1"
+date-released: 2026-12-07
+url: "https://github.com/timfeng-research/motivic-absolute-purity/releases/tag/v1"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Feng
+      given-names: Mengzhudong
+    - family-names: Yin
+      given-names: Haoran
+  title: "Integral motivic cohomology and the absolute purity conjecture for the sphere"
+  year: 2026
+  notes: "Working draft, version 1, December 7, 2026."
+  url: "https://github.com/timfeng-research/motivic-absolute-purity/releases/tag/v1"

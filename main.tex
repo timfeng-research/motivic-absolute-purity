@@ -2,22 +2,24 @@
 \usepackage[T1]{fontenc}
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amsmath,amssymb,amscd,mathtools}
-\usepackage{lmodern}
-\usepackage[expansion=false]{microtype}
-\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
-\usepackage{xcolor}
+\usepackage{lmodern,microtype,xcolor}
+\definecolor{linkblue}{RGB}{31,64,104}
+\usepackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true,bookmarksdepth=3]{hyperref}
 \numberwithin{equation}{section}
+\newtheorem{principaltheorem}{Theorem}
+\renewcommand{\theprincipaltheorem}{\Alph{principaltheorem}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{theoremA}{Theorem A}
-\newtheorem*{theoremB}{Theorem B}
-\newtheorem{conjecture}[theorem]{Conjecture}
-\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{definition}\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\A}{\mathbb A}
-\newcommand{\HZ}{{H\Z}}\newcommand{\HF}{{H\F_p}}\newcommand{\one}{\mathbf1}
+\newcommand{\Q}{\mathbb Q}\newcommand{\one}{\mathbf1}
+\newcommand{\HZ}{{H\Z}}\newcommand{\HF}{{H\F_p}}
 \newcommand{\Spec}{\operatorname{Spec}}\newcommand{\SH}{\mathrm{SH}}
 \newcommand{\fib}{\operatorname{fib}}\newcommand{\cofib}{\operatorname{cofib}}
 \newcommand{\colim}{\operatorname*{colim}}\newcommand{\RG}{R\Gamma}
@@ -26,45 +28,59 @@
 \newcommand{\red}{\mathrm{red}}\newcommand{\trdeg}{\operatorname{trdeg}}
 \newcommand{\pur}{\operatorname{pur}}\newcommand{\KGL}{\mathrm{KGL}}
 \newcommand{\RZ}{\mathrm{RZ}}\newcommand{\Th}{\operatorname{Th}}
-\newcommand{\fr}{\operatorname{Frac}}\newcommand{\susp}{\Sigma}
+\newcommand{\Frac}{\operatorname{Frac}}\newcommand{\susp}{\Sigma}
 \DeclareMathOperator{\id}{id}
 \newcommand{\wt}{\widetilde}
-\setlength{\emergencystretch}{1.6em}
 \newcommand{\MGL}{\mathrm{MGL}}\newcommand{\et}{\mathrm{\acute et}}
 \newcommand{\capmap}{\gamma}\newcommand{\Map}{\operatorname{Map}}
 \newcommand{\Tot}{\operatorname{Tot}}\newcommand{\coh}{\mathrm H}
-\hypersetup{pdftitle={Integral motivic cohomology and the absolute purity conjecture for the sphere},
-pdfauthor={Mengzhudong Feng and Haoran Yin},pdfsubject={Regular closed pairs and strict log resolution}}
-\title[Integral motivic cohomology and absolute purity]{Integral motivic cohomology and the absolute purity conjecture for the sphere}
-\author{Mengzhudong Feng}
-\address{Mengzhudong Feng, Instanton AI}
+\newcommand{\mot}{\mathrm{mot}}\newcommand{\veff}{\mathrm{veff}}
+\newcommand{\Sing}{\mathrm{Sing}}\newcommand{\Corr}{\operatorname{Corr}}
+\newcommand{\cd}{\operatorname{cd}}\newcommand{\vcd}{\operatorname{vcd}}
+\DeclareMathOperator{\SingLocus}{Sing}
+\setlength{\emergencystretch}{1.6em}
+\setcounter{tocdepth}{3}
+\hypersetup{pdftitle={ABSOLUTE PURITY FOR INTEGRAL MOTIVIC COHOMOLOGY AND THE MOTIVIC SPHERE},
+ pdfauthor={Mengzhudong Feng and Haoran Yin},
+ pdfsubject={Motivic absolute purity and dyadic specialization},
+ pdfkeywords={motivic sphere, absolute purity, integral motivic cohomology, dyadic specialization}}
+\title[Absolute purity for motivic cohomology and the sphere]{ABSOLUTE PURITY FOR INTEGRAL MOTIVIC COHOMOLOGY AND THE MOTIVIC SPHERE}
+\newcommand{\fenginstitution}{Instanton AI}
+\newcommand{\yininstitution}{Department of Mathematics, University of Illinois Urbana-Champaign}
+\author[Mengzhudong Feng]{Mengzhudong Feng\textsuperscript{1}}
+\address[Mengzhudong Feng]{\fenginstitution}
 \email{research@timfeng.com}
-\author{Haoran Yin}
-\address{Haoran Yin, University of Illinois Urbana-Champaign}
+\author[Haoran Yin]{Haoran Yin\textsuperscript{2}}
+\address[Haoran Yin]{\yininstitution, Urbana, Illinois, USA}
 \email{hy42@illinois.edu}
-\date{December 7, 2026. Working draft.}
-\subjclass[2020]{Primary 14F42. Secondary 14E15, 19E15.}
-\keywords{Absolute purity, motivic sphere, resolution of singularities, motivic cohomology, slice filtration}
+\date{December 9, 2026}
+\subjclass[2020]{Primary 14F42. Secondary 14E15, 19E15}
+\keywords{Absolute purity, motivic cohomology, motivic sphere, resolution of singularities, framed specialization}
+\makeatletter
+\g@addto@macro\@setauthors{%
+  \par\nobreak\smallskip
+  {\centering\footnotesize
+   \textsuperscript{1}\fenginstitution\par
+   \textsuperscript{2}\yininstitution\par}}
+\makeatother
 \begin{document}
 \raggedbottom
 \begin{abstract}
-Assume that strict log resolution of singularities holds for arithmetic schemes. We prove
-absolute purity for integral motivic cohomology: for every closed immersion of regular
-Noetherian schemes, the purity map of \(\HZ\) is an equivalence. We give two proofs. The first uses the coniveau
-spectral sequence on a resolution. The second represents the class on a single blowup and
-uses deformation to the normal cone. The slice spectral sequence for algebraic \(K\)-theory
-then gives purity for \(H\F_p\), including \(p=2\). We deduce that the motivic sphere itself
-is pure at every point that is not of mixed characteristic \((0,2)\), and that
-\(\one[1/2]\) is pure on all regular closed pairs. Over \(\Z_{(2)}\), the remaining case of
-the conjecture for the sphere is equivalent to purity for \((\one/2)[\eta^{-1}]\) along each
-irreducible component of the reduced special fiber of a regular model with strict normal
-crossings. The companion paper~\cite[Thm.~6.3]{MooreSpecialization} proves the required
-\(\eta\)-completeness for the mod-\(2\) Moore spectrum, completing the proof of
-absolute purity for the motivic sphere under the same resolution hypothesis.
-
+Assuming strict log resolution, we prove absolute purity for integral motivic
+cohomology and for the motivic sphere on every closed immersion between regular
+Noetherian schemes. For motivic cohomology we give two proofs of the required
+high-degree vanishing, one by coniveau on a resolution and one by deformation
+to the normal cone. The slice filtration of algebraic \(K\)-theory then detects the
+remaining two degrees in both proofs. For the sphere, the mixed-characteristic
+\((0,2)\) case reduces to the \(\eta\)-completion fiber of the mod-\(2\) Moore
+spectrum. We prove a rank-one specialization bound independently of resolution.
+Together with resolution in characteristic two and descent, this bound makes the completion fiber vanish. The vanishing then gives integral sphere purity.
 \end{abstract}
 \maketitle
-\section{Introduction}
+
+{\small\tableofcontents}
+
+\section{Introduction}\label{sec:intro}
 \subsection*{Historical background}
 
 Absolute purity originates in Grothendieck's absolute cohomological
@@ -128,70 +144,138 @@ In the present paper, we address the remaining
 residue-characteristic case under a strict log resolution
 hypothesis.
 
-\begin{theoremA}[Absolute purity for the integral motivic cohomology]\label{thm:main}
-Assume Hypothesis~\ref{hyp:res}. For every closed immersion \(i:Z\hookrightarrow X\) of
-regular Noetherian schemes, \(\pur_i(\HZ_X)\) is an equivalence. On a component of \(Z\) of
-codimension \(c\), the orientation of \(\HZ\) identifies this map with
-\[
-                    \HZ_Z(-c)[-2c]\longrightarrow i^!\HZ_X .
-\]
-No residue characteristic needs to be inverted, and \(X\) is not assumed to have finite
-Krull dimension.
-\end{theoremA}
+\subsection*{The purity theorems}
+We work in the integral Nisnevich stable motivic homotopy category \(\SH(-)\).
+Let \(i:Z\hookrightarrow X\) be a closed immersion between regular Noetherian
+schemes, and write \(N_i=N_{Z/X}\) for its normal bundle. For an absolute
+motivic spectrum \(E\), the fundamental class of \(i\) defines a map
+\begin{equation}\label{eq:intro-purity}
+  \pur_i(E_X):\Th_Z(-N_i)\otimes E_Z \longrightarrow i^!E_X
+\end{equation}
+in \(\SH(Z)\). Absolute purity for \(E\) means that this map is an equivalence
+for every such pair. The geometric hypothesis we use is the following.
 
 \begin{hypothesis}[Strict log resolution]\label{hyp:res}
-Let \(P\) be integral, excellent and Noetherian, and let \(B\subset P\) be nowhere dense
-and closed, containing its singular locus. Suppose the positive-characteristic residue
-fields at points of \(B\) are \(F\)-finite. There is a projective birational morphism
-\(Y\to P\), an isomorphism off \(B\), such that \(Y\) is regular and the reduced inverse
-image of \(B\) is a strict normal-crossings divisor.
+Let \(P\) be an integral, excellent Noetherian scheme. Let \(B\subset P\) be
+nowhere dense and closed, containing the singular locus of \(P\). Suppose that
+the positive-characteristic residue fields at points of \(B\) are \(F\)-finite.
+There exists a projective birational morphism \(Y\to P\), an isomorphism off
+\(B\), such that \(Y\) is regular and the reduced inverse image of \(B\) is a
+strict normal-crossings divisor.
 \end{hypothesis}
-Recall that a field of characteristic \(p\) is \(F\)-finite if it is finite over its subfield
-of \(p\)-th powers. For the pairs \((P,B)\) that occur in this paper,
-Hypothesis~\ref{hyp:res} is the existence statement announced in the overview of the
-Resolution Lean project, an anonymous project whose materials were released by Bhatt and
-Koll\'ar \cite[Def.~2.1.4 and Thm.~A]{Res}. We treat it as a hypothesis throughout.
+A field of characteristic \(p>0\) is \(F\)-finite if it is finite over its
+subfield of \(p\)-th powers. For the pairs used below, Hypothesis~\ref{hyp:res}
+is the existence statement in the Resolution Lean project overview
+\cite[Def.~2.1.4 and Thm.~A]{Res}.
 
-\begin{theoremB}[Absolute purity for the motivic sphere]
-Under Hypothesis~\ref{hyp:res}, let \(i:Z\hookrightarrow X\) be as in Theorem~A.
-\begin{enumerate}
-\item The coefficients \(\MGL,\ \one/\eta,\ \one[1/2]\) are pure for \(i\).
-\item The integral sphere is pure for \(i\) if no local ring
-\(\mathcal O_{X,i(z)}\), \(z\in Z\), has mixed characteristic \((0,2)\).
-In particular it is pure on every regular closed pair over \(\Spec\Z[1/2]\).
-\item The cofiber of \(\pur_i(\one_X)\) is supported on \(Z_{\F_2}\).
-The Hopf map \(\eta\) acts invertibly on it and multiplication by \(2\) on it is null.
-Full integral sphere purity is equivalent to purity of \((\one/2)[\eta^{-1}]\)
-on regular local pairs of mixed characteristic \((0,2)\).
-\end{enumerate}
-\end{theoremB}
-Here \(\eta:\one(1)[1]\to\one\) is the stable Hopf map and \(\one/2\) is the cofiber of
-multiplication by \(2\). Section~\ref{sec:residue-two} shows that the conjecture over
-\(\Z_{(2)}\) is equivalent to the statement that the map \eqref{eq:component} is an
-equivalence, that is, to purity of \((\one/2)[\eta^{-1}]\) along each irreducible component
-of the reduced special fiber of a regular model.
+\begin{principaltheorem}[Integral motivic cohomology]\label{thm:oriented}
+Assume Hypothesis~\ref{hyp:res}. For every closed immersion \(i:Z\hookrightarrow X\)
+between regular Noetherian schemes, the map \(\pur_i(\HZ_X)\) is an equivalence.
+On a component of codimension \(c\), the orientation identifies it with
+\[
+               \HZ_Z(-c)[-2c]\longrightarrow i^!\HZ_X .
+\]
+\end{principaltheorem}
 
-\subsection*{Outline of the proof of Theorem A}
-The essential case is the closed point \(w\) of a scheme \(W\) that is regular local, flat
-and essentially of finite type over \(\Z_{(p)}\), where \(w\) has characteristic \(p\) and
-the coefficients are \(H\F_p\). Purity at \(w\) amounts to the Gysin map in
-\eqref{eq:defect} being an equivalence, for \(W\) and for auxiliary local schemes with
-larger residue fields (Lemma~\ref{lem:field}). Equation~\eqref{eq:capker} identifies the cohomology of
-its cofiber, in degree \(a\) and weight \(j\), with the kernel of a cap product on
-cohomology with support at \(w\). This kernel vanishes for \(a\le j\) by
-Lemma~\ref{lem:lower}. For \(a>j+2\) it vanishes by an argument on a resolution of a blowup
-of \(W\) (Propositions~\ref{prop:cover} and~\ref{prop:detect}), and this is where
-Hypothesis~\ref{hyp:res} enters. Only the two values \(a-j=1,2\) remain.To rule them out, we use the slice filtration of \(\KGL/p\), with slices given by Tate twists of \(H\F_p\). In the
-resulting spectral sequence \eqref{eq:tower} every differential increases \(a-j\) by at
-least two, so no differential connects the two remaining values, and the abutment vanishes
-because \(\KGL\) is known to be pure. Hence the remaining groups vanish as well.
+\begin{principaltheorem}[The integral motivic sphere]\label{thm:sphere}
+Under Hypothesis~\ref{hyp:res}, for every closed immersion \(i:Z\hookrightarrow X\)
+between regular Noetherian schemes, the fundamental class induces an equivalence
+\[
+              \pur_i(\one_X):\Th_Z(-N_i)\xrightarrow{\ \simeq\ }i^!\one_X .
+\]
+\end{principaltheorem}
+Both theorems allow arbitrary Krull dimension for \(X\). The tensor formula
+for the fundamental class then gives absolute purity for every cellular
+absolute motivic spectrum.
 
-Appendix~\ref{sec:finite} describes a class with support at \(w\) by the cohomology of an
-abelian sheaf on a modification of \(W\), and identifies its pullback to a resolution.
-Appendix~\ref{sec:normal-crossings} uses this description to give a second proof of the
-vanishing for \(a>j+2\), by deformation to the normal cone.
+\subsection*{The two proofs of Theorem~\ref{thm:oriented}}
+The essential calculation is local at the residue prime \(p\). Let \(w\) be
+the closed point of a regular local scheme \(W\), flat and essentially of
+finite type over \(\Z_{(p)}\), with \(\operatorname{char}\kappa(w)=p\).
+Section~\ref{sec:support} reduces purity for \(H\F_p\) to a calculation of
+the Gysin map at \(w\) and at the auxiliary local schemes of
+Lemma~\ref{lem:field}. In degree \(a\) and weight \(j\), the cohomology of
+its cofiber is the kernel of a cap product on cohomology with support
+at \(w\), as in \eqref{eq:capker}. Lemma~\ref{lem:lower} gives the
+vanishing of this kernel for \(a\le j\).
 
-\section{Purity with coefficients and cohomology with support}
+We give two geometric arguments for the upper range \(a>j+2\).
+In Section~\ref{sec:oriented} we pull a class in the kernel to a resolution
+of a blowup of \(W\). The reduced fiber over \(w\) is a strict normal-crossings
+divisor. Its coniveau filtration and the induction hypothesis in lower
+dimensions show that the pullback vanishes. The trace along the resolution
+and blowup then gives vanishing on \(W\).
+In Appendix~\ref{app:second} we instead represent a supported class on a
+single modification and bound the cohomology to which it pulls back on a
+resolution. Deformation to the normal cone shows that a nonzero cofiber
+class would persist in higher dimension, raising its degree by one at each
+step and preserving its weight. After sufficiently many steps its degree
+exceeds the bound.
+
+Either argument leaves just the two values \(a-j=1,2\). The slices of
+\(\KGL/p\) are Tate twists of \(H\F_p\), and every differential in the
+resulting spectral sequence \eqref{eq:tower} increases \(a-j\) by at least
+two. Thus both rows survive to the abutment, which is zero by absolute
+purity for algebraic \(K\)-theory. This proves purity modulo \(p\).
+Combining it with purity after inverting \(p\) gives integral purity on
+the arithmetic models. Lemma~\ref{lem:approx} extends it to all regular
+Noetherian pairs.
+
+\subsection*{Dyadic specialization and the proof of Theorem~\ref{thm:sphere}}
+To pass from motivic cohomology to the sphere, let \(C_i\) be the cofiber
+of \(\pur_i(\one_X)\). Theorem~\ref{thm:oriented} first gives purity for
+\(\MGL\) and then for \(\one/\eta\), where \(\eta:G\to\one\) is the stable
+Hopf map and \(G=(\Gm,1)=S^{1,1}\). In Section~\ref{sec:sphere} we deduce
+that \(\eta\) acts invertibly on \(C_i\) and that \(C_i[1/2]=0\).
+At an odd residue prime \(p\), Jin's theorem also gives \(C_i[1/p]=0\),
+so \(C_i=0\) on the corresponding mixed-characteristic local pairs.
+It remains to show \(C_i/2=0\) in mixed characteristic \((0,2)\).
+
+Write \(M_T=\one_T/2\) for the mod-\(2\) Moore spectrum over \(T\).
+The action of \(\eta\) on the cofiber identifies \(C_i/2\) with the cofiber
+of the map
+\[
+   \Th_Z(-N_i)\otimes V_Z \longrightarrow i^!V_X,\qquad
+   V_T=\lim_{n\ge1}G^nM_T ,
+\]
+by \eqref{eq:vt}. Here \(G^n\) denotes the \(n\)-fold smash power and the
+transition maps are induced by \(\eta\). Thus sphere purity on a dyadic
+model follows once the tower vanishes on \(X\) and on \(Z\). To control
+its finite stages, we study specialization from the fraction field of a
+rank-one valuation ring to its residue field.
+
+\begin{principaltheorem}[Rank-one dyadic specialization]\label{thm:link}
+Let \(A\) be a rank-one valuation ring of mixed characteristic \((0,2)\), with
+fraction field \(K\), residue field \(k\), and \(C=\cd_2 K<\infty\). Write
+\(j:\Spec K\hookrightarrow\Spec A\) and \(i:\Spec k\hookrightarrow\Spec A\)
+for the generic and closed immersions. Then
+\begin{equation}\label{eq:main}
+  [S^{s,0},G^N i^*j_*M_K]=0
+  \qquad
+  \begin{cases}
+       N>C+s &\text{if }s\ge 0,\\
+       N\ge 0 &\text{if }s<0 .
+  \end{cases}
+\end{equation}
+\end{principaltheorem}
+Here the brackets denote morphisms in \(\SH(k)\). The estimate holds for
+every rank-one value group and is independent of Hypothesis~\ref{hyp:res}.
+In Section~\ref{sec:dyadic-specialization} we first prove an estimate on
+smooth affine schemes over \(K\). Its weight threshold increases by one
+when the dimension increases by one. This is precisely the increase in
+weight available at each \(\Gm\)-stabilization, so the estimate persists
+after stabilization.
+
+Section~\ref{sec:dyadic-tower} uses the characteristic-two case of
+Hypothesis~\ref{hyp:res}, together with Theorem~\ref{thm:link} and descent,
+to prove \(V_T=0\) for every separated finite-type \(\Z_{(2)}\)-scheme
+\(T\). Applying this to both \(X\) and \(Z\) gives \(C_i/2=0\), so
+multiplication by \(2\) on \(C_i\) is an equivalence. Since \(C_i[1/2]=0\),
+we obtain \(C_i=0\). Passing the canonical purity map from these models
+to regular local pairs completes the proof of Theorem~\ref{thm:sphere}.
+
+\section{Purity with support and the closed-point criterion}\label{sec:support}
+\subsection{Coefficients, supports and structural fundamental classes}
 Write \(G(j)[a]=\Sigma^{a,j}G\) for the twist of \(G\) of cohomological degree \(a\) and
 weight \(j\). A morphism \(f\) is \emph{smoothable lci} if it factors as a regular closed
 immersion followed by a smooth morphism (lci stands for local complete intersection). For
@@ -203,8 +287,8 @@ base change \cite[\S\S3.2--3.3, 4.3]{DJK}.
 
 \begin{definition}[The cofiber of the purity map and cohomology with support]
 Following \cite[\S2.5]{Jin}, write \(i^\triangle G=\cofib(\pur_i(G))\) for the cofiber of the
-purity map, so that \(G\) is pure for \(i\)  when \(i^\triangle G=0\).
-For \(G\in\SH(T)\) let \(\Gamma(T,G)=\Map_{\SH(T)}(\one_T,G)\) . If \(E\subset T\) is closed and \(V=T\setminus E\), let
+purity map, so that \(G\) is pure for \(i\) when \(i^\triangle G=0\).
+For \(G\in\SH(T)\) let \(\Gamma(T,G)=\Map_{\SH(T)}(\one_T,G)\). If \(E\subset T\) is closed and \(V=T\setminus E\), let
 \[
  H^{a,j}_E(T;G)=\pi_0\fib\bigl(\Gamma(T,G(j)[a])\to\Gamma(V,G|_V(j)[a])\bigr).
 \]
@@ -231,8 +315,9 @@ Both sides preserve colimits in \(L\), so these formulas extend to all \emph{cel
 \(L\), that is, to all objects of the localizing subcategory generated by the bigraded
 spheres \cite[Lem.~2.11]{Jin}. We refer to them as the tensor formula.
 
-Fix a prime \(p\) and let \(S=\Spec\Z_{(p)}\). In Sections~3--6 and in both appendices,
-write \(H=H\F_p\) and \(H_T=\HZ_T/p\) for its pullback to an \(S\)-scheme \(T\). Here \(\HZ\)
+Fix a prime \(p\) and put \(S=\Spec\Z_{(p)}\). For the closed-point criterion and its
+applications in Section~\ref{sec:oriented} and Appendix~\ref{app:second}, write
+\(H=H\F_p\) and \(H_T=\HZ_T/p\) for its pullback to an \(S\)-scheme \(T\). Here \(\HZ\)
 is Spitzweck's motivic cohomology spectrum. Over \(\Spec\Z\) it agrees with the zeroth slice
 \(s_0\KGL_{\Z}\) of algebraic \(K\)-theory, and \(s_0\KGL\) is compatible with pullback.
 Together these facts identify the sections of \(H_T(j)\) with the motivic complex
@@ -265,7 +350,7 @@ with the structural fundamental class.
 \end{definition}
 
 
-\section{The Gysin map at a closed point and the \texorpdfstring{\(K\)}{K}-theory filtration}\label{sec:criterion}
+\subsection{The Gysin map at a closed point and the \texorpdfstring{\(K\)}{K}-theory filtration}\label{sec:criterion}
 Let \(W=\Spec R\) be regular local, flat and essentially of finite type over \(S\).
 Write \(i_w:w=\Spec k\hookrightarrow W\) for its closed point, where \(k\) has characteristic \(p\).
 Put \(U=W-\{w\}\) and \(d=\dim W\). For \(G\in\SH(k)\) write
@@ -361,8 +446,8 @@ Let \(j\ge0\). For \(T\) regular and flat over \(S\), compare motivic cohomology
 \[
  L_j(T)=\cofib\big(R\Gamma(T,\F_p(j))\longrightarrow R\Gamma_{\et}(T[1/p],\mu_p^{\otimes j})\big).
 \]
-The condition \(\mathrm{Val}(S,p,j)\) of \cite[\S8.1]{BEM}, which is recalled in the proof
-of Lemma~\ref{lem:colimit}, holds by Chen's theorem \cite[Thm.~3.6]{Chen}. Given this,
+Chen's theorem \cite[Thm.~3.6]{Chen} supplies the condition
+\(\mathrm{Val}(S,p,j)\) of \cite[\S8.1]{BEM}. Consequently,
 \cite[Lem.~8.11 and (8.12)]{BEM} shows that \(L_j(T)\in D^{\ge j-1}\) and that
 \(H^{j-1}(L_j(T))\) injects into the product, over the points \(x\) of the special fiber,
 of the groups \(\Omega^j_{\kappa(x),\log}\) of logarithmic differential forms. We show that
@@ -384,9 +469,9 @@ Apply this to \(W\) and to \(U\). They have the same generic fiber, so the \'eta
 agree and the fiber of \(L_j(W)\to L_j(U)\) is \(R\Gamma_w(W,\F_p(j))[1]\). This fiber lies
 in \(D^{\ge j}\), which gives the vanishing for \(a\le j\). For \(j<0\) the complexes
 \(R\Gamma(W,\F_p(j))\) and \(R\Gamma(U,\F_p(j))\) are both zero.
-Lemma~\ref{lem:low} gives a second proof, by restriction to a discrete valuation ring
-through \(w\).
 \end{proof}
+A second proof of the lower bound for \(j\ge0\), by restriction to a discrete valuation
+ring through \(w\), is given in Lemma~\ref{lem:low}.
 
 \begin{proposition}[The slice spectral sequence of algebraic \(K\)-theory]\label{prop:criterion}
 Suppose that the kernel in \eqref{eq:capker} vanishes for \(j\ge0\) and \(a>j+2\)
@@ -396,7 +481,7 @@ on \(W\) and on each \(\Spec R'\) of Lemma~\ref{lem:field}. Then \(i_w^\triangle
 The idea is to filter algebraic \(K\)-theory, which is known to be pure, by its slice
 filtration, whose graded pieces are twists of \(\HZ\). Let \(f_j\KGL\to\KGL\) be the
 \(j\)-effective cover and \(s_j\KGL=\cofib(f_{j+1}\KGL\to f_j\KGL)\) the \(j\)-th slice.
-Write \(G^j=\Gamma\big(k,i_w^\triangle((f_j\KGL_W)/p)\big)\) for the sections over \(k\) of
+Write \(B^j=\Gamma\big(k,i_w^\triangle((f_j\KGL_W)/p)\big)\) for the sections over \(k\) of
 the cofiber of the purity map of \((f_j\KGL_W)/p\).
 Bott periodicity gives \(f_j\KGL_T=\mathrm{kgl}_T(j)[2j]\), where
 \(\mathrm{kgl}=f_0\KGL\). The compatibility of \(\mathrm{kgl}\) with pullback and the
@@ -405,17 +490,17 @@ identification of \(s_0\KGL\) give \(s_j\KGL_T\simeq\HZ_T(j)[2j]\)
 For \(T=W,U,\Spec k\), \(\Gamma(T,f_j\KGL_T)\) is the \(j\)-th term of the filtration on
 homotopy \(K\)-theory \(\mathrm{KH}(T)\) constructed in \cite[\S4.2 and Cor.~9.5]{BEM}.
 Since \(i_w^\triangle\) is exact and the purity map is natural in the coefficient,
-\(\cofib(G^{j+1}\to G^j)\simeq C_{w/W}(j)[2j]\). The tower
-\(\cdots\to G^{j+1}\to G^j\to\cdots\) therefore gives a spectral sequence
+\(\cofib(B^{j+1}\to B^j)\simeq C_{w/W}(j)[2j]\). The tower
+\(\cdots\to B^{j+1}\to B^j\to\cdots\) therefore gives a spectral sequence
 \begin{equation}\label{eq:tower}
  E_1^{j,n}=H^{2j-n}(C_{w/W}(j)),\qquad
  d_s:E_s^{j,n}\longrightarrow E_s^{j+s,n-1}\quad(s\ge1).
 \end{equation}
 We check that it converges to zero. In one direction,
 \(\colim_{j\to-\infty}f_j\KGL\simeq\KGL\). The unit is compact, \(i_w^!\) preserves
-colimits, and \(\KGL\) is pure \cite[Ex.~4.3.13]{DJK}, so \(\colim_{j\to-\infty}G^j=0\).
+colimits, and \(\KGL\) is pure \cite[Ex.~4.3.13]{DJK}, so \(\colim_{j\to-\infty}B^j=0\).
 The graded pieces \(C_{w/W}(j)\) vanish for \(j<0\), so the tower is constant in negative
-degrees and \(G^0=0\). In the other direction, the weight-\(j\) term of the filtration on
+degrees and \(B^0=0\). In the other direction, the weight-\(j\) term of the filtration on
 the homotopy \(K\)-theory of a scheme of valuative dimension \(e\) is \((j-e)\)-connective
 \cite[Cor.~9.5]{BEM}. For \(W\) and \(U\) one has \(e\le d\) and \(e\le d-1\) respectively,
 so the fiber of the restriction from \(W\) to \(U\) is \((j-d)\)-connective. After
@@ -424,12 +509,12 @@ weight-\((j-d)\) term on \(k\), which satisfies the same bound. These bounds are
 by reduction modulo \(p\) and by passing to the cofiber.
 
 To use this, fix \(j,n\) and \(J>\max(j,n+d+1)\), and put
-\(Q_J^s=\cofib(G^J\to G^s)\) for \(0\le s\le J\). This is a finite filtration of
+\(Q_J^s=\cofib(B^J\to B^s)\) for \(0\le s\le J\). This is a finite filtration of
 \(Q_J^0\): one has \(Q_J^J=0\), and the graded pieces
-\(\cofib(Q_J^{s+1}\to Q_J^s)\simeq\cofib(G^{s+1}\to G^s)\simeq C_{w/W}(s)[2s]\), for
+\(\cofib(Q_J^{s+1}\to Q_J^s)\simeq\cofib(B^{s+1}\to B^s)\simeq C_{w/W}(s)[2s]\), for
 \(0\le s<J\), are the ones computed above. Its spectral sequence consists of the columns
 \(0\le s<J\) of \eqref{eq:tower} and converges to the homotopy groups of \(Q_J^0\). Since
-\(G^0=0\), we have \(Q_J^0\simeq G^J[1]\), and the connectivity bound gives
+\(B^0=0\), we have \(Q_J^0\simeq B^J[1]\), and the connectivity bound gives
 \(\pi_n(Q_J^0)=0\).
 
 Now put \(a=2j-n\). By Lemma~\ref{lem:lower}, \eqref{eq:capker} and the hypothesis,
@@ -442,8 +527,37 @@ gives the corresponding vanishing over each field \(L\). That lemma then gives
 \(i_w^\triangle H_W=0\) in \(\SH(k)\).
 \end{proof}
 
-\section{Vanishing on a modification}\label{sec:mod}
-We keep the notation of Section~\ref{sec:criterion}. For a finitely presented \(W\)-scheme
+\section{Integral motivic cohomology on regular pairs}\label{sec:oriented}
+The proof of Theorem~\ref{thm:oriented} uses the following comparison on quasi-compact, quasi-separated
+\(\Z_{(p)}\)-schemes.
+\begin{equation}\label{eq:syntomic}
+ \F_p(j)\simeq \Z(j)^{\mathrm{cdh}}/p
+       \simeq L_{\mathrm{cdh}}\tau_{\le j}^{\mathrm{obj}}\F_p(j)^{\mathrm{syn}}
+       \qquad(j\ge0).
+\end{equation}
+Here \(\Z(j)^{\mathrm{cdh}}\) is the cdh-local motivic complex of \cite{BEM},
+\(\F_p(j)^{\mathrm{syn}}\) is mod-\(p\) syntomic cohomology,
+\(\tau^{\mathrm{obj}}_{\le j}\) is the truncation of this presheaf ring by ring, and
+\(L_{\mathrm{cdh}}\) is cdh sheafification. Indeed, \cite[Thm.~3.6]{Chen} establishes the
+condition \(\mathrm{Val}(\Z,p,j)\) of \cite[\S8.1]{BEM} for every prime \(p\) and every
+\(j\ge0\). The first identification is then \cite[Cor.~9.4]{BEM} over \(\Spec\Z\), which
+has finite valuative dimension, reduced modulo \(p\). The second is
+\cite[Thm.~7.16 and Lem.~5.44(2)]{BEM}; the Nisnevich sheafification of the truncated
+syntomic presheaf that appears there is absorbed by the subsequent cdh sheafification.
+No Noetherian hypothesis is involved, so \eqref{eq:syntomic} applies to non-Noetherian
+valuation rings and to their fraction fields. Both identifications are functorial in the
+ring.
+
+In particular \(\F_p(j)\) is a cdh sheaf and it is finitary, that is, it commutes with
+filtered colimits of rings. It also satisfies \emph{Milnor excision}
+\cite[Thm.~7.21]{BEM}, \cite[Cor.~3.7]{Chen}: for rings \(A_1,A_2,C\) with maps
+\(A_i\to C\), at least one of which is surjective, the complex of \(A_1\times_C A_2\) is
+the homotopy pullback of the complexes of \(A_1\), \(A_2\) and \(C\). This is proved for
+the integral complexes \(\Z(j)\), and reduction modulo \(p\) is exact, so it holds for
+\(\F_p(j)\) on arbitrary rings.
+
+\subsection{Vanishing on a modification}\label{sec:mod}
+We keep the notation of Subsection~\ref{sec:criterion}. For a finitely presented \(W\)-scheme
 \(P\) write \(P_U=P\times_WU\) and \(P_w=P\times_Ww\), and set
 \(R\Gamma_{P_w}(P,\F_p(j))=\fib(R\Gamma(P,\F_p(j))\to R\Gamma(P_U,\F_p(j)))\).
 A morphism of \(W\)-schemes induces pullback maps on both terms and hence on the fiber. We
@@ -473,14 +587,14 @@ Write \(D\) for the henselization of \(A\times_F V\). Henselization is flat and 
 with passing to the quotient \(V\), so \(D\) sits in a Milnor square (a cartesian square
 of rings in which one of the maps to the common target is surjective) with vertices
 \(D,D[1/t],V^h,V^h[1/t]\). Henselization does not change the value group, so
-\(V^h[1/t]=\fr V^h\) \cite[Tag 0ASK]{Stacks}. Motivic cohomology takes Milnor squares to
-cartesian squares; this is Milnor excision \cite[Thm.~7.21]{BEM}, \cite{EHIK}. Hence the
+\(V^h[1/t]=\Frac V^h\) \cite[Tag 0ASK]{Stacks}. Motivic cohomology takes Milnor squares to
+cartesian squares; this is Milnor excision \cite[Thm.~7.21]{BEM}, \cite{EHIKmilnor}. Hence the
 complex of \(\Spec D\) with support in \(V(t)\) is
-\(\fib(R\Gamma(V^h,\F_p(j))\to R\Gamma(\fr V^h,\F_p(j)))\).
-Both terms lie in \(D^{\le j}\): on a henselian valuation ring and on its fraction field,
-\(\F_p(j)\) is the truncation in degrees \(\le j\) of syntomic cohomology, by the
-comparison recalled in \eqref{eq:syntomic}
-\cite[Thm.~3.6 and Cor.~3.7]{Chen}, \cite[Lem.~5.44(2), Thm.~7.16 and Cor.~9.4]{BEM}.
+\(\fib(R\Gamma(V^h,\F_p(j))\to R\Gamma(\Frac V^h,\F_p(j)))\).
+At a henselian valuation ring and at its fraction field, the comparison
+\eqref{eq:syntomic} identifies \(\F_p(j)\) with the truncation in degrees \(\le j\) of
+syntomic cohomology \cite[Thm.~3.6 and Cor.~3.7]{Chen},
+\cite[Lem.~5.44(2), Thm.~7.16 and Cor.~9.4]{BEM}. Thus both terms lie in \(D^{\le j}\).
 The long exact cohomology sequence gives \(H^{a,j}_{V(t)}(\Spec D;\F_p)=0\)
 for \(a>j+1\).
 
@@ -503,12 +617,7 @@ local ring, and take its centers on the blowups dominating \(P\). Therefore the 
 to \(P\) of the selected \'etale maps, together with \(U\), form a Nisnevich cover of \(P\)
 with the required property.
 
-Appendix~\ref{sec:finite} gives a second proof, which even produces a Zariski cover.
-There, \eqref{eq:colim} represents \(x\) by a class in the cohomology, in positive degree,
-of an abelian sheaf on one modification. Such a class vanishes Zariski locally, since the
-sheafification of \(O\mapsto H^r(O,\mathcal F)\) is zero for every sheaf \(\mathcal F\) and
-every \(r>0\). The same description identifies the pullback of \(x\) to a resolution, see
-\eqref{eq:image}.
+
 \end{proof}
 
 \begin{lemma}[A left inverse to pullback along a modification]\label{lem:trace}
@@ -534,7 +643,7 @@ trace therefore induces a left inverse to it \cite[\S\S2.3, 3.3, 4.3]{DJK}.
 \end{proof}
 
 
-\section{Cohomology with support on a resolution}\label{sec:coniveau}
+\subsection{Cohomology with support on a resolution}\label{sec:coniveau}
 \begin{lemma}[Local concentration]\label{lem:concentration}
 Let \(T\) be regular local, flat and essentially of finite type over \(S\).
 If \(E\subset T\) is a strict normal-crossings divisor contained in the special fiber, then
@@ -627,15 +736,15 @@ is zero by the hypothesis on the cover. Hence the component of \(\widetilde x\) 
 is zero. As \(y\) was arbitrary, \(\widetilde x=0\) and therefore \(x=0\).
 \end{proof}
 
-\section{Purity modulo the residue prime}\label{sec:modpur}
+\subsection{Purity modulo the residue prime}\label{sec:modpur}
 \begin{theorem}\label{thm:point}
 Assume Hypothesis~\ref{hyp:res}. Let \(W\) be regular local, flat and essentially of finite type over \(S=\Spec\Z_{(p)}\).
 If \(i_w:w\hookrightarrow W\) is its closed point and \(\operatorname{char}\kappa(w)=p\),
 then \(i_w^\triangle H_W=0\).
 \end{theorem}
 \begin{proof}
-We argue by induction on \(d=\dim W\), for all \(W\) as in the statement at once. In
-particular the residue field \(k\) is arbitrary.
+We argue by induction on \(d=\dim W\), simultaneously for all such \(W\) and all residue
+fields arising on these essentially finite-type models.
 For \(d=1\), \(W\) is the spectrum of a discrete valuation ring, and purity at its closed
 point follows from \cite[Notation~4.3, Prop.~8.3 and Cor.~8.4]{FS}; see also
 \cite[\S4.15--Cor.~4.17]{Jin}. The normal line of \(w\) can be trivialized by any
@@ -706,7 +815,7 @@ each point of \(Z\) and use that pullback to residue fields is jointly conservat
 \cite[Lem.~2.15]{Jin}.
 \end{proof}
 
-\section{Integral motivic cohomology on regular pairs}\label{sec:finish}
+\subsection{Arithmetic approximation and integral coefficients}\label{sec:finish}
 \begin{lemma}[Arithmetic approximation]\label{lem:approx}
 Let \(G\) be an absolute motivic spectrum. Purity for regular closed pairs essentially
 of finite type over \(\Z_{(p)}\) implies purity for regular local pairs of mixed
@@ -737,7 +846,7 @@ used only for individual Noetherian local schemes and for finite-type models, wh
 no bound on the dimension of \(X\) is needed.
 \end{proof}
 
-\begin{proof}[Proof of Theorem A]
+\begin{proof}[Proof of Theorem~\ref{thm:oriented}]
 Let \(i:Z\hookrightarrow X\) be a regular closed pair essentially of finite type over
 \(\Z_{(p)}\), and let \(K=i^\triangle\HZ_X\). We show \(K=0\) by treating \(K/p\) and
 \(K[1/p]\) separately. Since \(i^\triangle\) is exact, \(K/p=i^\triangle(\HZ_X/p)\), which
@@ -752,304 +861,724 @@ Lemma~\ref{lem:approx}, applied to \(G=\HZ\), gives the theorem.
 \end{proof}
 More generally, let \(f:T\to X\) be a smoothable lci morphism of regular Noetherian
 schemes. Factoring \(f\) into a regular closed immersion followed by a smooth morphism and
-using smooth purity, Theorem~A gives \(\Th(T_f)\otimes\HZ_T\simeq f^!\HZ_X\).
+using smooth purity, Theorem~\ref{thm:oriented} gives \(\Th(T_f)\otimes\HZ_T\simeq f^!\HZ_X\).
 
-\begin{corollary}[Intersections of components of a ramified divisor]\label{cor:wild}
-Let \(X=\Spec A\) be a regular local scheme and let \(\pi\in A\) be an element, for
-instance \(p\) or a uniformizer of a base discrete valuation ring, with a factorization
-\(\pi=u\prod_{\lambda=1}^s t_\lambda^{e_\lambda}\), where \(u\) is a unit and the
-\(t_\lambda\) are distinct members of a regular system of parameters. Under
-Hypothesis~\ref{hyp:res}, for every nonempty set \(I\) of indices, with
-\(i_I:Z_I=V(t_\lambda:\lambda\in I)\hookrightarrow X\), the purity map
+\par\smallskip\noindent\textbf{Example (strata of a ramified divisor).}\enspace
+Suppose that in a regular Noetherian local ring \(A\) one has
+\(\pi=u\prod_{\lambda=1}^{s}t_\lambda^{e_\lambda}\), with \(u\) a unit and the
+\(t_\lambda\) distinct members of a regular system of parameters. For any nonempty
+\(I\subseteq\{1,\ldots,s\}\), the immersion
+\(i_I:Z_I=V(t_\lambda:\lambda\in I)\hookrightarrow X=\Spec A\) is a regular closed pair
+of codimension \(|I|\). Under Hypothesis~\ref{hyp:res}, Theorem~\ref{thm:oriented} gives
+\(\HZ_{Z_I}(-|I|)[-2|I|]\simeq i_I^!\HZ_X\), including when the residue characteristic
+\(p\) divides every \(e_\lambda\) and \(u\) has no \(p\)-th root in the henselization.
+For two distinct components the square of their inclusions is transverse. The normal
+line pulls back to the normal line on the intersection, so compatibility of the two
+Gysin equivalences with transverse base change identifies the extraordinary base change
+map as an equivalence \cite[Thm.~3.2.21]{DJK}.
+
+\section{Reduction to the dyadic Moore spectrum}\label{sec:sphere}
+
+Assume Hypothesis~\ref{hyp:res}. For a regular Noetherian closed pair
+\(i:Z\hookrightarrow X\), write \(T_i=\Th_Z(-N_{Z/X})\) and
+\(C_i=i^\triangle\one_X\). Set \(L_T=\one_T/\eta\) and \(M_T=\one_T/2\).
+For \(A\in\SH(T)\) write
 \[
-                      \HZ_{Z_I}(-|I|)[-2|I|]\longrightarrow i_I^!\HZ_X
+ V(A)=\fib\!\left(A\longrightarrow\lim_{n\ge1} A/\eta^n\right)
+       \simeq\lim_{n\ge1} A(n)[n],\qquad V_T=V(M_T).
 \]
-is an equivalence. There is no condition on the multiplicities \(e_\lambda\) or on the
-unit \(u\): the statement includes the case where \(p\) divides every \(e_\lambda\) and
-\(u\) has no \(p\)-th root in the henselization.
-\end{corollary}
-\begin{proof}
-The parameters \(t_\lambda\), \(\lambda\in I\), form a regular sequence of length \(|I|\),
-so \(Z_I\) is regular and Theorem A applies to \(i_I\). We note a consequence for two
-components \(Z_\lambda\) and \(Z_\mu\). In the transverse square formed by their
-inclusions, the normal line of \(Z_\lambda\) in \(X\) pulls back to the normal line of
-\(Z_\lambda\cap Z_\mu\) in \(Z_\mu\). The Gysin map of \(Z_\lambda\cap Z_\mu\) in
-\(Z_\mu\) is the composite of the pullback of the Gysin map of \(Z_\lambda\) in \(X\) with
-the base change morphism for extraordinary pullback \cite[Thm.~3.2.21]{DJK}. Both Gysin
-maps are equivalences, so this base change morphism is an equivalence as well.
-\end{proof}
-
-
-\section{Purity for the sphere}\label{sec:sphere}
-In this section we prove Theorem~B, assuming Hypothesis~\ref{hyp:res} throughout. Write
-\(L=\one/\eta\) for the cofiber of \(\eta:\one(1)[1]\to\one\). We first consider a regular
-closed pair \(i:Z\hookrightarrow X\) essentially of finite type over \(\Z_{(p)}\) for some
-prime \(p\); in particular \(X\) has finite Krull dimension.
-
-We begin with algebraic cobordism. Theorem A and \cite[Lem.~4.16]{Jin} show that \(\MGL\)
-is pure for \(i\): the slices of \(\MGL\) are sums of twists of \(\HZ\) indexed by the
-Lazard ring, each of which is pure by Theorem~A, and the slice tower used in that lemma
-converges. Conversely, purity of \(\MGL\) implies purity of \(\HZ\), by the integral
-Hopkins--Morel description of \(\HZ\) as a quotient of \(\MGL\)
-\cite[Thms.~7.2--7.3]{BHchar}.
-
-Next we deduce purity of \(L\) from that of \(\MGL\). For \(T=X,Z\) let
-\(A_T^n=L_T\otimes\MGL_T^{\otimes(n+1)}\); these are the terms of the cobar construction
-of \(\MGL\) with coefficients in \(L\). We claim that the augmentation is an equivalence
-\begin{equation}\label{eq:cobar}
-                     L_T\simeq\Tot_{[n]\in\Delta} A_T^n ,
-\end{equation}
-that is, \(L_T\) is \(\MGL\)-complete. Indeed, \(L_T\) is bounded below for the homotopy
-\(t\)-structure. It is also \(\eta\)-complete: \(L_T\) is dualizable and its dual is a
-shift and twist of \(L_T\), so if \(\eta\) acts invertibly on an object \(P\), then
-\(P\otimes L_T^\vee=0\) and hence every map from \(P\) to \(L_T\) is zero. On bounded-below
-spectra over finite-dimensional Noetherian schemes, \(\MGL\)-completion agrees with
-\(\eta\)-completion \cite[Thm.~2.3(1)]{BO}. This gives \eqref{eq:cobar}, as in
-\cite[Prop.~4.2]{Jin}.
-
-In each \(A_X^n\), one tensor factor is \(\MGL_X\) and the remaining factors are cellular,
-so purity of \(\MGL_X\) and the tensor formula of Section~2 show that \(A_X^n\) is pure
-for \(i\). Put \(T_i=\Th_Z(-N_{Z/X})\). Since the purity map is natural in the
-coefficient, there is a commutative square
-\[
-\begin{CD}
- T_i\otimes L_Z @>{\pur_i(L_X)}>> i^!L_X\\
- @V{\simeq}VV @VV{\simeq}V\\
- \Tot(T_i\otimes A_Z^\bullet) @>{\Tot(\pur_i(A_X^\bullet))}>>
-                \Tot(i^!A_X^\bullet).
-\end{CD}
-\]
-The left vertical map is an equivalence by \eqref{eq:cobar} on \(Z\), because tensoring
-with the invertible object \(T_i\) commutes with limits. The right vertical map is an
-equivalence by \eqref{eq:cobar} on \(X\), because \(i^!\) preserves limits. The lower
-horizontal map is the totalization of a levelwise equivalence. Hence \(\pur_i(L_X)\) is an
-equivalence.
-
-Both \(L\) and \(\MGL\) are absolute spectra, so Lemma~\ref{lem:approx} extends these
-results from pairs essentially of finite type over \(\Z_{(p)}\) to all regular Noetherian
-closed pairs.
+Here \(A/\eta^n=\cofib(\eta^n:A(n)[n]\to A)\). The equivalence follows by taking
+the limit of these cofiber sequences, with transition maps on the left given by
+\(\eta\). In particular, \(V_T=0\) is equivalent to \(\eta\)-completeness of \(M_T\).
 
 \begin{proposition}\label{prop:eta}
-For a regular Noetherian closed pair \(i:Z\hookrightarrow X\) put
-\(C=i^\triangle\one_X\), \(M_X=\one_X/2\), and \(E_X=M_X[\eta^{-1}]\). Under
-Hypothesis~\ref{hyp:res}, \(\eta:C(1)[1]\to C\) is invertible, \(C[1/2]=0\), and
-\begin{equation}\label{eq:moore}
-                       i^\triangle E_X\simeq i^\triangle M_X\simeq C/2 .
-\end{equation}
-For a local pair of mixed characteristic with residue characteristic \(p\) one has
-\(C[1/p]=0\).
-\end{proposition}
-\begin{proof}
-Since \(i^\triangle\) is exact, the cofiber of \(\eta\) on \(C\) is \(i^\triangle L_X\),
-which vanishes by the preceding discussion. So \(\eta\) is invertible on \(C\). Likewise
-the cofiber of multiplication by \(2\) on \(C\) is \(i^\triangle M_X\), so
-\(i^\triangle M_X\simeq C/2\), and \(\eta\) is invertible on it. Since \(i^\triangle\)
-preserves the colimit that defines inverting \(\eta\), we get
-\(i^\triangle E_X\simeq(i^\triangle M_X)[\eta^{-1}]\simeq i^\triangle M_X\). This proves
-\eqref{eq:moore}. Next, \(\one[1/2,\eta^{-1}]\) is the minus summand of \(\one[1/2]\),
-which is pure by \cite[Thm.~3.6]{DFJK}. As \(\eta\) is invertible on \(C\), it follows that
-\(C[1/2]\simeq i^\triangle(\one_X[1/2,\eta^{-1}])=0\).
-The last assertion is \cite[Thm.~1.4]{Jin}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem B]
-Keep the notation \(C=i^\triangle\one_X\) of Proposition~\ref{prop:eta}. For part (1),
-purity of \(\MGL\) and of \(\one/\eta\) was proved above, and purity of \(\one[1/2]\) is
-the statement \(C[1/2]=0\) of Proposition~\ref{prop:eta}.
-
-For part (2), consider first a local pair of mixed characteristic with odd residue
-characteristic \(p\). Then \(C[1/2]=0\) and \(C[1/p]=0\). So every map from a compact
-generator to \(C\) is annihilated by a power of \(2\) and by a power of \(p\), and is
-therefore zero. Hence \(C=0\). Local pairs of equal characteristic are pure by
-\cite[Thm.~C.1]{DFJK}. Since pullback to residue fields is jointly conservative, part (2)
-follows. It applies in particular to every regular closed pair over \(\Spec\Z[1/2]\).
-
-For part (3) let \(s:Z_{\F_2}\hookrightarrow Z\) be the inclusion of the fiber over the
-prime \(2\) and \(v:Z[1/2]\hookrightarrow Z\) the inclusion of its open complement.
-By part (2), \(v^*C=0\), so the localization triangle gives \(C\simeq s_*s^*C\). This is
-the assertion about the support.
-Over \(\F_2\) we have \(-1=1\), so the hyperbolic class \(h=1+\langle-1\rangle\) equals
-\(2\). The relation \(\eta h=0\) holds over \(\Spec\F_2\), hence on every \(\F_2\)-scheme
-\cite[\S2 and proof of Prop.~4.12]{Rondigs}, so \(2\eta=0\) on \(s^*C\). Since \(\eta\)
-acts invertibly on \(s^*C\), we get \(2\,\id_{s^*C}=0\), and applying \(s_*\) gives
-\(2\,\id_C=0\).
-
-It remains to prove the last assertion of (3). If the sphere is pure for \(i\), then
-\(C=0\) and so \(i^\triangle E_X=0\) by \eqref{eq:moore}. Conversely, if
-\(i^\triangle E_X\simeq C/2\) vanishes, then \(2\) is invertible on \(C\), and
-\(C[1/2]=0\) gives \(C=0\). (Alternatively, \(2\,\id_C=0\) gives a noncanonical splitting
-\(C/2\simeq C\oplus C[1]\).) By part (2) and conservativity, it suffices to test purity of
-the sphere on regular local pairs of mixed characteristic \((0,2)\).
-\end{proof}
-We record two consequences. For the pairs of Theorem B(2), the tensor formula of
-Section~2 shows that every cellular absolute spectrum is pure. Over \(\Spec\Z[1/2]\),
-factoring a smoothable lci morphism of regular schemes into a regular closed immersion and
-a smooth morphism gives the corresponding statement for such morphisms.
-
-For \(E=(\one/2)[\eta^{-1}]\), the argument of Corollary~\ref{cor:pairs} together with
-Lemma~\ref{lem:approx} reduces absolute purity to purity at the closed points of regular
-local schemes essentially of finite type over \(\Z_{(2)}\).
-Proposition~\ref{prop:residue-two} below gives an equivalent statement about regular
-Cartier divisors.
-
-\section{Regular Cartier divisors over \texorpdfstring{\(\Z_{(2)}\)}{the local ring of the integers at 2}}\label{sec:residue-two}
-In this section \(S=\Spec\Z_{(2)}\), and as before \(M_T=\one_T/2\) and
-\(E_T=M_T[\eta^{-1}]\). The arguments are organized around a functor \(F_\eta\) that
-measures the failure of \(\eta\)-completeness.
-For \(A\in\SH(T)\), the \(\eta\)-completion of \(A\) and the fiber of the completion map are
-\[
- A^\wedge_\eta=\varprojlim_{n\ge1} A/\eta^n,\qquad
- F_\eta(A)=\fib(A\longrightarrow A^\wedge_\eta)
-              \simeq\varprojlim_{n\ge1} A(n)[n].
-\]
-Here \(A/\eta^n=\cofib(A(n)[n]\xrightarrow{\eta^n} A)\), and the transition maps of the
-tower on the right are multiplication by \(\eta\). By definition, \(A\) is
-\(\eta\)-complete if and only if \(F_\eta(A)=0\).
-The functor \(F_\eta\) is exact, and \(F_\eta(A)\simeq A\) if \(\eta\) acts invertibly on
-\(A\). The description as a limit shows that \(F_\eta\) commutes with tensoring by
-invertible Thom spectra and with the functors \(f_*\) and \(f^!\): these are right
-adjoints, so they commute with limits, and they commute with twists pulled back from the
-base. Now apply \(F_\eta\) to the cofiber sequence defining \(i^\triangle M_X\). By
-Proposition~\ref{prop:eta}, \(\eta\) acts invertibly on \(i^\triangle M_X\), so \(F_\eta\)
-does not change this term, and we obtain
+The spectra \(\MGL_X\) and \(L_X\) are pure for \(i\). The map
+\(\eta:C_i(1)[1]\to C_i\) is an equivalence, \(C_i[1/2]=0\), and
+\(i^\triangle M_X\simeq C_i/2\). There is a cofiber sequence in \(\SH(Z)\)
 \begin{equation}\label{eq:vt}
- \Th_Z(-N_{Z/X})\otimes F_\eta(M_Z)\longrightarrow i^!F_\eta(M_X)\longrightarrow i^\triangle M_X
-       \longrightarrow(\Th_Z(-N_{Z/X})\otimes F_\eta(M_Z))[1].
+ T_i\otimes V_Z\longrightarrow i^!V_X\longrightarrow i^\triangle M_X
+                   \longrightarrow (T_i\otimes V_Z)[1].
 \end{equation}
-
-\begin{lemma}\label{lem:vertical}
-Let \(h:Y\to X\) be a proper morphism that is an isomorphism over the complement of a
-closed subscheme \(t:T\hookrightarrow X\), and let \(F=Y\times_X T\) with structure map
-\(e:F\to X\). Then
-\[
-                     F_\eta(M_X)\simeq h_*F_\eta(M_Y)\times_{e_*F_\eta(M_F)}t_*F_\eta(M_T) .
-\]
-Under Hypothesis~\ref{hyp:res}, \(F_\eta(M_T)=0\) for every separated \(\F_2\)-scheme
-\(T\) of finite type. In particular, \(F_\eta(M_X)\simeq h_*F_\eta(M_Y)\) for every proper
-morphism \(h:Y\to X\) of separated finite-type \(S\)-schemes that is an isomorphism over
-the generic fiber of \(X\).
-\end{lemma}
-\begin{proof}
-Consider the square formed by \(M_X\), \(h_*M_Y\), \(t_*M_T\) and \(e_*M_F\), whose arrows
-are the units of the adjunctions. It is cartesian. Indeed, restricted to
-\(X\setminus T\), the map \(M_X\to h_*M_Y\) is an equivalence and the other two terms
-vanish. Pulled back to \(T\), the maps \(M_X\to t_*M_T\) and \(h_*M_Y\to e_*M_F\) become
-equivalences by proper base change. These two restrictions are jointly conservative.
-Since \(F_\eta\) is exact and commutes with \(h_*\), \(t_*\) and \(e_*\), applying it gives
-the first assertion.
-
-For the second assertion, the Moore spectrum \(M_{\F_2}\), which is very effective, is
-\(\eta\)-complete \cite[Lem.~6.43 and Cor.~D.2]{BEMattis}. Pullback along a smooth
-morphism has a left adjoint, so it commutes with limits. Thus \(F_\eta(M_T)=0\) when \(T\)
-is smooth over \(\F_2\). In general we argue by induction on \(\dim T\). By the
-localization triangle for the closed immersion \(T_{\red}\hookrightarrow T\), whose open
-complement is empty, we may assume that \(T\) is reduced. Choose a dense smooth open
-subscheme \(T^\circ\subset T\) that meets every irreducible component and is disjoint from
-their pairwise intersections. Apply Hypothesis~\ref{hyp:res} to each irreducible
-component, with the complement of \(T^\circ\) in it as boundary. The disjoint union \(T'\)
-of the resulting resolutions is regular, hence smooth over the perfect field \(\F_2\). It
-is proper over \(T\), and \(T'\to T\) is an isomorphism over \(T^\circ\). The complement of
-\(T^\circ\) in \(T\) and its preimage in \(T'\) have smaller dimension, so the first
-assertion and the induction hypothesis give \(F_\eta(M_T)=0\). For the last assertion,
-apply the first with \(T\) the special fiber of \(X\).
-\end{proof}
-
-\begin{conjecture}[Purity along a component of the special fiber]\label{conj:component}
-Let \(Y\) be a regular scheme, flat, quasi-projective and of finite type over
-\(\Z_{(2)}\), whose reduced special fiber is a strict normal-crossings divisor. For each
-irreducible component \(D\) of the reduced special fiber, with inclusion
-\(i_D:D\hookrightarrow Y\) and normal line bundle \(N_{D/Y}\), the purity map
-\begin{equation}\label{eq:component}
-                   \Th_D(-N_{D/Y})\otimes E_D\xrightarrow{\ \pur_{i_D}(E_Y)\ }i_D^!E_Y
-\end{equation}
-is an equivalence.
-\end{conjecture}
-
-\begin{proposition}\label{prop:residue-two}
-Under Hypothesis~\ref{hyp:res} the following assertions are equivalent.
-\begin{enumerate}
-\item The integral sphere is pure on all regular Noetherian closed pairs over \(\Z_{(2)}\).
-\item Conjecture~\ref{conj:component} holds.
-\item For every \(Y\) as in Conjecture~\ref{conj:component}, including those with
-empty special fiber, the Moore spectrum \(M_Y\) is \(\eta\)-complete, that is,
-\(F_\eta(M_Y)=\varprojlim_{n\ge1}M_Y(n)[n]=0\).
-\end{enumerate}
+For a regular local pair of mixed characteristic \((0,p)\) with \(p\) odd,
+\(C_i=0\).
 \end{proposition}
+
 \begin{proof}
-\emph{(3) implies (1).} Let \(X\) be a regular quasi-projective \(S\)-scheme. We first show
-\(F_\eta(M_X)=0\), treating the connected components of \(X\) one at a time. A component
-contained in the special fiber is a finite-type \(\F_2\)-scheme, so
-Lemma~\ref{lem:vertical} applies to it. Any other component is flat over \(S\). Apply
-Hypothesis~\ref{hyp:res} to it, with its special fiber as boundary. The resulting regular
-scheme \(h:Y\to X\) is flat and quasi-projective over \(S\), its reduced special fiber is a
-strict normal-crossings divisor, and \(h\) is an isomorphism over the generic fiber. So
-(3) gives \(F_\eta(M_Y)=0\), whence \(F_\eta(M_X)=0\) by Lemma~\ref{lem:vertical}.
+By Theorem~\ref{thm:oriented}, \(\HZ_X\) is pure for \(i\). Jin's comparison therefore gives
+purity for \(\MGL_X\). It uses the integral identification of the slices of
+\(\MGL\) with sums of twists of \(\HZ\) indexed by the Lazard ring, and the
+convergence of the slice tower \cite[Lem.~4.16]{Jin}, \cite[Thm.~7.3]{BHchar}.
 
-Now let \(i:Z\hookrightarrow X\) be a regular closed pair with \(X\) as above. The same
-argument gives \(F_\eta(M_Z)=0\). Two of the three terms of \eqref{eq:vt} then vanish, so
-\(i^\triangle M_X=0\), and Proposition~\ref{prop:eta} and Theorem B(3) show that the
-sphere is pure for \(i\). A regular closed pair essentially of finite type over \(S\) is,
-Zariski locally, a localization of a pair of this kind, so it is pure as well, and
-Lemma~\ref{lem:approx} gives (1). Note the order of the steps: \(\eta\)-completeness is
-proved on finite-type models, and continuity is applied only afterwards, to the purity
-maps.
+To prove purity for \(L\), first take a pair essentially of finite type over
+\(\Z_{(p)}\). On each of \(T=X,Z\), the augmented \(\MGL_T\)-cobar construction
+gives an equivalence
+\begin{equation}\label{eq:cobar}
+ L_T \simeq \Tot_{[n]\in\Delta}
+       \bigl(L_T\otimes\MGL_T^{\otimes(n+1)}\bigr).
+\end{equation}
+Indeed \(L_T\) is bounded below for the homotopy \(t\)-structure. It is also
+\(\eta\)-complete. To see this, its dual is a shift and twist of \(L_T\), so
+\(\Map(P,L_T)=\Map(P\otimes L_T^\vee,\one_T)=0\) for every \(\eta\)-periodic
+object \(P\). This orthogonality characterizes \(\eta\)-complete objects.
+Over a finite-dimensional qcqs base, \(\MGL\)-completion agrees with
+\(\eta\)-completion on bounded-below spectra \cite[Thm.~2.3(1)]{BO}.
+This proves \eqref{eq:cobar}.
 
-\emph{(1) implies (2).} If \(\one\) is pure for \(i_D\), then so is \(M=\one/2\), because
-\(i_D^\triangle\) is exact, and so is \(E=M[\eta^{-1}]\), because \(i_D^\triangle\)
-preserves colimits.
+Each cobar term is pure on \(X\), by purity for one \(\MGL_X\) factor and the
+tensor formula for the remaining cellular factors \cite[Lem.~2.11]{Jin}.
+Apply \(i^!\) to \eqref{eq:cobar} on \(X\) and \(T_i\otimes-\) to
+\eqref{eq:cobar} on \(Z\). Both functors preserve limits. Naturality in the
+coefficient identifies \(\pur_i(L_X)\) with the totalization of the canonical
+purity maps on the cobar terms, so it is an equivalence. Arithmetic approximation
+(Lemma~\ref{lem:approx}) gives the same result on all regular Noetherian pairs.
 
-\emph{(2) implies (3).} Let \(Y\) be as in Conjecture~\ref{conj:component}, and write
-\(D_1,\dots,D_m\) for the irreducible components of its reduced special fiber. For
-\(i_r:D_r\hookrightarrow Y\), Proposition~\ref{prop:eta} gives
-\(i_r^\triangle M_Y\simeq i_r^\triangle E_Y\), which vanishes by (2). Thus \(M_Y\) is pure
-for \(i_r\). For a nonempty intersection \(D_I=\bigcap_{r\in I}D_r\) with inclusion
-\(i_I:D_I\hookrightarrow Y\), choose \(r\in I\) and factor \(i_I\) through \(D_r\). The
-immersion \(D_I\hookrightarrow D_r\) is a regular closed pair of equal characteristic,
-hence pure. The compatibility of fundamental classes with composition, and of the purity
-map with the invertible Thom twist, gives
-\(i_I^!M_Y\simeq\Th_{D_I}(-N_{D_I/Y})\otimes M_{D_I}\).
-Since \(F_\eta\) commutes with \(i_{I*}\) and with Thom twists, and \(F_\eta(M_{D_I})=0\)
-by Lemma~\ref{lem:vertical}, we get \(F_\eta(i_{I*}i_I^!M_Y)=0\).
-By Mayer--Vietoris for the union \(D_1\cup\dots\cup D_m\), applying \(F_\eta\) to the
-object of sections of \(M_Y\) supported in the special fiber also gives zero. The open
-complement of the special fiber is smooth over \(\mathbb Q\). This field has finite
-virtual \(2\)-cohomological dimension, and its Moore spectrum, which is very effective and
-\(2\)-complete, is \(\eta\)-complete \cite[Thm.~5.1]{BHeta}. Pullback along a smooth
-morphism gives the same on the generic fiber of \(Y\). Applying \(F_\eta\) to the
-localization triangle for the special fiber now gives \(F_\eta(M_Y)=0\). This includes the
-case \(m=0\).
+Exactness of \(i^\triangle\) and compatibility with the invertible twist
+\((1)[1]\) give \(C_i/\eta\simeq i^\triangle L_X=0\) and
+\(C_i/2\simeq i^\triangle M_X\). Thus \(\eta\) is invertible on both \(C_i\)
+and \(i^\triangle M_X\). Since \(i^\triangle\) commutes with colimits and
+invertible twists, \(C_i[1/2]\simeq i^\triangle(\one_X[1/2,\eta^{-1}])\).
+The coefficient on the right is the minus summand of \(\one_X[1/2]\),
+which satisfies absolute purity \cite[Thm.~3.6]{DFJK}.
+
+The functor \(V\) is exact and is the identity on \(\eta\)-periodic objects.
+It commutes with tensoring by \(T_i\). It also commutes with \(i^!\), because
+\(i^!\) preserves limits and the twists \((n)[n]\) come from the base.
+Applying \(V\) to the defining cofiber sequence
+\(T_i\otimes M_Z\to i^!M_X\to i^\triangle M_X\) gives \eqref{eq:vt}.
+
+Finally, on a mixed-characteristic local pair with residue characteristic \(p\),
+purity after inverting \(p\) gives \(C_i[1/p]=0\) \cite[Thm.~1.4]{Jin}.
+If \(p\) is odd, every class in a mapping group from a compact generator to
+\(C_i\) is killed by a power of \(2\) and by a power of \(p\). These powers
+are coprime, so all such classes vanish and \(C_i=0\).
 \end{proof}
 
-We explain how the companion paper establishes Conjecture~\ref{conj:component} under Hypothesis~\ref{hyp:res}.
-At the generic point of \(D\), the map \eqref{eq:component} is an equivalence: the local
-ring of \(Y\) there is a discrete valuation ring, and one takes the cofiber of
-multiplication by \(2\) in the comparison of \cite[Cor.~5.10]{Rondigs} for that ring. The
-extension over the whole component \(D\), including its intersections with the other
-components, follows from \cite[Thm.~6.3]{MooreSpecialization}: the tower
-\(\varprojlim_n M_Y(n)[n]\) vanishes for every separated finite-type
-\(\Z_{(2)}\)-scheme \(Y\). This verifies condition~(3) of
-Proposition~\ref{prop:residue-two}, which implies condition~(2).
-Three features explain why the preceding arguments alone do not give this extension.
+\section{Dyadic specialization}\label{sec:dyadic-specialization}
 
-First, in local parameters one has \(2=u\prod_i t_i^{e_i}\) with a unit \(u\), and every
-\(e_i\) may be even. Hypothesis~\ref{hyp:res} makes the reduced special fiber a strict
-normal-crossings divisor, but it does not remove these multiplicities. Semistable
-reduction, which would remove them, can require a finite base extension of even degree
-\cite[\S2]{Res}. Second, the left inverse of Lemma~\ref{lem:trace}, on which the proof of
-Theorem~A relies, is constructed from the orientation of motivic cohomology. The Hopf map
-\(\eta\) acts by zero on oriented theories, whereas it acts invertibly on \(E\), so this
-construction is not available for \(E\). Third, one cannot simply deduce
-\(\eta\)-completeness of \(M_Y\) from the corresponding statement over the residue fields
-of \(Y\): this would require a base change theorem for the inverse limit that defines
-\((M_Y)^\wedge_\eta\).
+Let \(A\) be a rank-one valuation ring of mixed characteristic \((0,2)\), with
+fraction field \(K\), residue field \(k\), and \(C=\cd_2 K<\infty\). Then \(K\) is
+non-orderable. The rank-one hypothesis gives \(K=A[1/2]\) and
+\(\sqrt{2A}=\mathfrak m_A\). Write \(j:\Spec K\hookrightarrow\Spec A\) and
+\(i:\Spec k\hookrightarrow\Spec A\) for the open and closed immersions.
+We use \(M_T=\one_T/2\), \(G=(\Gm,1)=S^{1,1}\), and
+\(S^{a,b}=S^{a-b,0}\wedge G^b\), where powers of \(G\) are smash powers.
+For \(E\in\SH(T)\), write \(\Gamma(T,E)=\Map_{\SH(T)}(\one_T,E)\) for its spectrum
+of sections. On a smooth test \(T\to B\), smooth adjunction identifies
+\(\Gamma(T,E_T)\) with the mapping spectrum from \(\Sigma^\infty_+T\) to \(E_B\)
+when \(E_T\) is pulled back from \(B\). The index in \(\pi_s\) is the simplicial degree.
+
+\subsection{The affine generic-fiber estimate}\label{sec:affine}
+
+\begin{proposition}\label{prop:affine}
+Let \(K\) be any field of characteristic zero with \(C=\cd_2 K<\infty\), and let
+\(V/K\) be smooth affine of dimension at most \(d\). Then
+\begin{equation}\label{eq:affine}
+ \pi_u\Gamma(V,G^m M_K)=0
+ \qquad\text{for }m>C+d+\max(u,0).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Over the characteristic-zero field \(K\), the mod-\(2\) Moore spectrum \(M_K\) is very
+effective and satisfies \(4\,\id_{M_K}=0\): indeed, \(2\,\id_{M_K}\) factors through the
+boundary map \(M_K\to\Sigma^{1,0}\one_K\), which is annihilated by multiplication by \(2\).
+Consequently, the inverse tower \(\dots\xrightarrow{2}M_K\xrightarrow{2}M_K\) is pro-zero, so
+\(M_K\) is derived \(2\)-complete. Since \(\vcd_2 K\le C\), applying \cite[Thm.~5.1]{BHeta}
+to the \(2\)-complete very effective spectrum \(M_K\) shows that \(M_K\) is \(\eta\)-complete.
+The slice completion of \(\one_K\) agrees with its \(\eta\)-completion
+\cite[Thm.~3.50]{RSO}. Both completions are exact: the finite slice truncations
+and the cofibers of \(\eta^n\) are exact, and limits in a stable category are exact.
+Taking the cofiber of multiplication by \(2\) gives the same comparison for \(M_K\).
+Its \(\eta\)-completeness therefore identifies \(M_K\) with the limit of its finite
+slice truncations.
+
+Since \(M_K\) is effective, it has no negative slices. In weight \(q\ge0\), the \(q\)-th
+slice of the motivic sphere spectrum is \(\Sigma^{2q,q}H\Z\) tensored with the normalized
+cobar complex in internal degree \(2q\) of the Hopf algebroid \((MU_*,MU_*MU)\)
+\cite[Thm.~2.12]{RSO}, \cite[\S5]{BEO}. In cochain degree \(r\), this complex is finitely
+generated free over \(\Z\) and is built from \(r\) reduced cooperation factors, each
+contributing at least \(2\) to the internal degree; hence \(0\le r\le q\). By exactness of
+the slice functors, taking the cofiber of multiplication by \(2\) replaces \(H\Z\) with
+\(H\F_2\). Filtering this finite complex by cochain degree therefore builds \(s_q M_K\) from
+finite direct sums of \(\Sigma^{2q-r,q}H\F_2\) with \(0\le r\le q\); in particular, the first
+suspension index \(h=2q-r\) is nonnegative.
+
+Consider the Beilinson--Lichtenbaum comparison on the small Zariski site of \(V\), obtained
+by restricting the comparison on smooth \(K\)-schemes to Zariski opens of \(V\)
+\cite[\S1.4]{HW}, \cite[Thms.~6.16--6.17]{Voe}. Its left-hand side computes the motivic
+cohomology represented by \(H\F_2\) on smooth \(K\)-schemes. For any weight \(w\ge0\), it
+identifies the mod-\(2\) motivic complex with \(\tau_{\le w}R\epsilon_*\mu_2^{\otimes w}\),
+where \(\epsilon:V_{\et}\to V_{\Zar}\) is the change-of-site morphism. For every affine open
+\(U\subseteq V\), affine vanishing over a separable closure of \(K\) \cite[Tag~0F0V]{Stacks}
+together with the Hochschild--Serre spectral sequence gives
+\(H^v_{\et}(U,\mu_2^{\otimes w})=0\) for \(v>C+d\): the geometric \'etale cohomological
+dimension is at most \(d\), and the Galois cohomology of the resulting \(2\)-primary torsion
+modules vanishes above degree \(C\). Sheafifying on the basis of affine opens yields
+\(R^v\epsilon_*\mu_2^{\otimes w}=0\) for \(v>C+d\). Thus, whenever \(w\ge C+d\), the
+truncation \(\tau_{\le w}R\epsilon_*\mu_2^{\otimes w}\) coincides with the full complex
+\(R\epsilon_*\mu_2^{\otimes w}\). Applying affine vanishing once more to \(V\) itself gives
+\(H^{v,w}_{\mot}(V,\F_2)=0\) for \(v>C+d\) and \(w\ge C+d\).
+
+In homotopy degree \(u\), a graded piece \(\Sigma^{h,q}H\F_2\) of \(s_q M_K\) yields
+\[
+ \pi_u\Gamma(V,G^m\Sigma^{h,q}H\F_2)=H^{m+h-u,\,m+q}_{\mot}(V,\F_2).
+\]
+Under the bound in~\eqref{eq:affine}, the weight \(m+q\) is at least \(C+d\) and the
+cohomological degree \(m+h-u\) strictly exceeds \(C+d\). The finite cochain filtration of
+\(s_q M_K\) therefore gives \(\pi_u\Gamma(V,G^m s_q M_K)=0\) for all \(q\ge0\). Set
+\(T_q=\cofib(f_q M_K\to M_K)\). From \(T_0=0\) and the cofiber sequences
+\(s_q M_K\to T_{q+1}\to T_q\), induction on \(q\) shows that \(\pi_u\Gamma(V,G^m T_q)=0\)
+for all \(q\ge0\), and the associated long exact sequence shows that the transition maps
+\(\pi_{u+1}\Gamma(V,G^m T_{q+1})\to\pi_{u+1}\Gamma(V,G^m T_q)\) are surjective. Surjectivity
+implies \(\lim^1_q\pi_{u+1}\Gamma(V,G^m T_q)=0\). Since \(M_K\simeq\lim_q T_q\), smashing
+with \(G^m\) is an equivalence, and \(\Gamma(V,-)\) preserves limits, the Milnor exact
+sequence establishes~\eqref{eq:affine}.
+\end{proof}
+
+\subsection{A connective representative over the valuation ring}\label{sec:connective}
+
+We use the framed reconstruction of \(\SH(A)\), which holds over an arbitrary base scheme
+\cite[Lem.~16 and Thm.~18]{HoyFramed}. Let \(H_m\) be the framed \(S^1\)-spectrum forming
+the \(0\)-th \(G\)-level of \(j_*G^m M_K\). By adjunction on smooth suspension spectra, its
+value on any smooth affine \(A\)-scheme \(V\) is
+\[
+ H_m(V)=\Gamma(V_K,G^m M_K).
+\]
+
+\begin{proposition}\label{prop:connective}
+For every \(m\ge0\), the Nisnevich homotopy sheaves of \(H_m\) vanish in negative simplicial
+degrees. Consequently, the objectwise connective cover \(P_m=\tau^{\mathrm{obj}}_{\ge0}H_m\)
+is an additive presheaf of spectra with framed transfers, and the canonical morphism
+\(P_m\to H_m\) is a Nisnevich equivalence on smooth \(A\)-schemes.
+\end{proposition}
+
+\begin{proof}
+Let \(X\) be the henselization of a local essentially smooth \(A\)-scheme. If the closed
+point of \(X\) lies over \(\Spec K\), then \(X\) is a henselian local essentially smooth
+\(K\)-scheme, and the vanishing of \(\pi_u H_m(X)\) for \(u<0\) follows from stable
+connectivity over the field \(K\). Otherwise, the closed fiber \(X_k\) is the spectrum of a
+henselian regular local ring, hence is integral; let \(\xi\) be its generic point.
+
+The presheaf of mapping spectra \(T\mapsto\Gamma(T_K,G^m M_K)\) on qcqs \(A\)-schemes is
+finitary, Nisnevich-local, and \(\A^1\)-invariant. Indeed, finitarity and cdh descent of a
+represented cohomology theory on qcqs schemes are given by \cite[Lem.~3.4.1]{EHIKcdh};
+forming the generic fiber commutes with cofiltered limits of qcqs schemes along affine
+transition morphisms; and \(\A^1\)-invariance follows by smooth adjunction along the
+projection \(T\times\A^1\to T\). Over any field \(L\), the unit \(\one_L\) and its mod-\(2\)
+Moore cofiber \(M_L\) are connective, and smashing with \(G^m\) preserves the difference
+between the two bigrading indices; hence Morel's connectivity theorem
+\cite[Thm.~2.3(1)]{HoyMorel} gives the vanishing of negative simplicial homotopy groups over
+\(L\).
+
+For any integer \(u\), apply Gersten injectivity in degree \(0\) to the finitary Nisnevich
+sheaf of pointed spaces \(\Omega^\infty\Sigma^{-u}H_m\). Its \(\A^1\)-invariance implies
+deflatability, and since the homotopy groups are abelian groups, the trivial-kernel
+conclusion of \cite[Lem.~3.5 and Prop.~3.6]{BK} yields an injection
+\(\pi_u H_m(X)\hookrightarrow\pi_u H_m(X_\xi)\), where \(X_\xi=\Spec\mathcal O_{X,\xi}\).
+
+We verify that \((X_\xi)_K\) is a cofiltered limit of spectra of finite products of fields.
+Write \(X\) as the cofiltered limit of pointed affine \'etale neighborhoods
+\((V_\alpha,y_\alpha)\) on smooth \(A\)-models, and localize each \(V_\alpha\) at the image
+\(\xi_\alpha\) of \(\xi\). Because \(\mathcal O_{V_\alpha,y_\alpha}\to\mathcal O(X)\) is
+faithfully flat, the induced map on closed fibers
+\(\mathcal O_{(V_\alpha)_k,y_\alpha}\to\mathcal O_{X_k}\) is a faithfully flat homomorphism
+of regular local domains and is therefore injective; thus \(\xi_\alpha\) is the generic point
+of the irreducible component of \((V_\alpha)_k\) containing \(y_\alpha\). Choosing \'etale
+coordinates on an open neighborhood of \(\xi_\alpha\) exhibits
+\(\mathcal O_{V_\alpha,\xi_\alpha}\) as a localization of an \'etale algebra of finite
+presentation over \(A[x_1,\ldots,x_d]_{\mathfrak m_A A[x_1,\ldots,x_d]}\). The latter ring is
+the Gauss valuation ring of \(K(x_1,\ldots,x_d)\): dividing any nonzero polynomial by a
+coefficient of minimal valuation makes it primitive, which gives the assertion for any
+fraction of two polynomials. The Gauss valuation has the same rank-one value group as \(A\),
+so inverting \(2\) yields the field \(K(x_1,\ldots,x_d)\). Consequently,
+\(\mathcal O_{V_\alpha,\xi_\alpha}[1/2]\) is a localization of an \'etale algebra of finite
+presentation over \(K(x_1,\ldots,x_d)\), hence a finite product of finite separable field
+extensions (possibly empty). Since localization at \(\xi\) and inverting \(2\) commute with
+filtered colimits of rings, continuity of \(T\mapsto\Gamma(T_K,G^m M_K)\) and connectivity
+over fields imply \(\pi_u H_m(X_\xi)=0\) for all \(u<0\), and therefore \(\pi_u H_m(X)=0\)
+for all \(u<0\). Notice that this argument uses no discreteness assumption on the valuation.
+
+Now set \(P_m=\tau^{\mathrm{obj}}_{\ge0}H_m\). Since \(\tau_{\ge0}\) preserves finite
+products, \(P_m\) remains additive as a presheaf of spectra with framed transfers, and the
+stalk computation shows that \(P_m\to H_m\) induces an equivalence on all Nisnevich stalks.
+A smooth affine \(A\)-scheme of relative dimension at most \(d\) has Krull dimension
+at most \(2d+1\), because any strictly increasing chain of prime ideals contains at most
+\(d+1\) primes in each of the two fibers over \(\Spec A\). Its small Nisnevich topos
+has finite homotopy dimension by \cite[Thm.~3.18]{CM}, so its stalks detect equivalences.
+Smooth affines form a basis, and hence \(P_m\to H_m\) is a Nisnevich equivalence.
+\end{proof}
+
+In particular, \(P_m\) and \(H_m\) have the same motivic pullback to \(\Spec k\). On
+pro-smooth affine \(A\)-schemes we evaluate \(P_m\) by filtered colimit; in every degree
+\(u\ge0\), its homotopy groups agree with those of \(H_m\).
+
+\subsection{Framed specialization on a smooth affine lift}\label{sec:specialization}
+
+Let \(W/A\) be a smooth affine scheme, set \(W_0=W_k\), and define the affine henselizations
+\[
+ U_p=(W\times_A\Delta_A^p)^h_{(W\times_A\Delta_A^p)_k},
+\]
+evaluated by filtered colimit over affine \'etale neighborhoods of \((W\times_A\Delta_A^p)_k\)
+in \(W\times_A\Delta_A^p\). Write \(\Sing F(V)=|F(V\times\Delta^\bullet)|\), and denote by
+\(i_{\mathrm{pre}}^*\) the left adjoint on additive framed spectral presheaves induced by
+base change of framed correspondences along \(i\).
+
+\begin{proposition}\label{prop:spec}
+Let \(P\) be an additive framed spectral presheaf on smooth \(A\)-schemes, replaced by the
+additive left Kan extension of its restriction to smooth affine \(A\)-schemes with framed
+correspondences. Then there is a natural equivalence
+\begin{equation}\label{eq:spec}
+ |P(U_\bullet)|\ \simeq\ \Sing(i_{\mathrm{pre}}^* P)(W_0).
+\end{equation}
+\end{proposition}
+
+Note that the left Kan extension replacement agrees with \(P\) on all smooth affine
+\(A\)-schemes and is therefore Nisnevich equivalent to \(P\) on all smooth \(A\)-schemes by
+the finite-homotopy-dimension argument of Subsection~\ref{sec:connective}; on the right-hand
+side of~\eqref{eq:spec} we always apply this replacement before forming
+\(i_{\mathrm{pre}}^*\).
+
+\begin{proof}
+The comparison map in~\eqref{eq:spec} is constructed by restriction to the closed fiber: for
+every affine \'etale neighborhood \(V\) in the henselization system of \(U_p\), compose the
+adjunction unit \(P(V)\to(i_{\mathrm{pre}}^* P)(V_k)\) with restriction along the
+distinguished section \(W_0\times_k\Delta_k^p\to V_k\). These composites are compatible with
+refinements and simplicial operators, hence induce a morphism
+\(|P(U_\bullet)|\to\Sing(i_{\mathrm{pre}}^* P)(W_0)\) upon passing to filtered colimits and
+geometric realizations.
+
+Both sides of~\eqref{eq:spec} commute with all colimits of additive spectral presheaves on
+the category of smooth affine \(A\)-schemes with framed correspondences: in spectra, finite
+products coincide with finite coproducts, so colimits of additive spectral presheaves are
+computed objectwise. The category is generated under colimits by suspensions and
+desuspensions of the additive spectral Yoneda objects. For a smooth affine \(Y/A\), the
+Yoneda object evaluates to the connective spectrum associated to the group completion of the
+additive \(E_\infty\)-space \(h_A^{\mathrm{fr}}(Y)=\Corr^{\mathrm{fr}}_A(-,Y)\), and
+\(i_{\mathrm{pre}}^*\) sends it to the corresponding generator for \(Y_k\). Since group
+completion commutes with geometric realizations and filtered colimits, it suffices to prove
+the analogous equivalence on underlying spaces for \(h_A^{\mathrm{fr}}(Y)\). Evaluating
+\(h_A^{\mathrm{fr}}(Y)\) directly on the affine scheme \(U_p\) agrees with the filtered
+colimit over \'etale neighborhoods, because finite syntomic algebras, morphisms to \(Y\), and
+algebraic \(K\)-theory paths providing tangential framings descend along filtered colimits of
+rings (equivalently, one may keep each source as a diagram of affine \'etale neighborhoods
+throughout).
+
+For any presheaf of spaces \(D\) on affine \(A\)-schemes, there is a natural equivalence
+\begin{equation}\label{eq:bisimp}
+ |D(U_\bullet)|\ \longrightarrow\ \big|\,p\longmapsto \Sing D(U_p)\,\big|.
+\end{equation}
+Indeed, for each fixed \(r\ge0\), the projection \(U_p\times_A\Delta_A^r\to U_p\) induces an
+equivalence after geometric realization in \(p\), with inverse induced by a vertex section
+\(v_0\). Specifically, for each \(p\)-simplex \(\theta:[p]\to[1]\), the regular function
+\(f_\theta=\sum_{\theta(j)=1}t_j\) pulled back from \(\Delta_A^p\) to \(U_p\) defines a
+linear contraction of the \(\Delta_A^r\)-coordinate onto \(v_0\) while keeping the
+\(U_p\)-coordinate fixed; these maps assemble into a simplicial homotopy on
+\(D(U_\bullet\times_A\Delta_A^r)\). Realizing also in \(r\) yields~\eqref{eq:bisimp}. The
+same argument applies to \(W_0\times_k\Delta_k^\bullet\).
+
+On affine \(A\)-schemes, the natural map
+\(\Sing h^{\mathrm{nfr}}(Y)\to\Sing h^{\mathrm{fr}}(Y)\) from normally framed to
+tangentially framed correspondences is an equivalence \cite[Cor.~2.3.25]{EHKSY}. Combining
+this with~\eqref{eq:bisimp} reduces~\eqref{eq:spec} for \(h^{\mathrm{fr}}(Y)\) to the
+corresponding comparison for \(h^{\mathrm{nfr}}(Y)\). For smooth affine \(Y/A\), the presheaf
+\(h^{\mathrm{nfr}}(Y)\) is a filtered colimit of disjoint unions of smooth quasi-projective
+\(A\)-schemes, compatibly with base change \cite[Thm.~5.1.5]{EHKSY}. Since any prescribed
+affine boundary or simplex meets only finitely many open-and-closed summands, we may pass to
+their finite disjoint union and reduce to a single smooth quasi-projective (in particular,
+separated and quasi-compact) \(A\)-scheme \(D\).
+
+We claim that the map of simplicial sets
+\(D(U_\bullet)\to D(W_0\times_k\Delta_k^\bullet)\) is a trivial Kan fibration, i.e., it has
+the right lifting property against every boundary inclusion
+\(\partial\Delta^p\hookrightarrow\Delta^p\). Fix \(p\ge0\) and put \(R=\mathcal O(U_p)\),
+\(I=\mathfrak m_A R\), and \(J=(t_0\cdots t_p)R\) (with \(J=R\) for \(p=0\)). Since
+henselization of pairs commutes with quotients, the quotients \(R/t_j R\) are the coordinate
+rings of the henselized faces. On \(W\times_A\Delta_A^p\), the scheme-theoretic union of any
+collection of coordinate hyperplanes is cut out by the product of their equations, and the
+same holds after passing to the quotient by another face. Flatness of the henselization
+preserves these ideal intersections, so repeated gluing of closed affine subschemes glues a
+compatible tuple of morphisms on the faces into a unique morphism \(\Spec(R/J)\to D\).
+Because the prescribed simplex \(\Spec(R/I)\to D\) agrees on \(\Spec(R/(I+J))\), the ring
+fiber product \(R/(I\cap J)\cong R/I\times_{R/(I+J)}R/J\) glues the two morphisms into a
+morphism \(\Spec(R/(I\cap J))\to D\).
+
+Since \((R,I)\) is a henselian pair and \(I\cap J\subseteq I\), the pair \((R,I\cap J)\) is
+also henselian: for any finite \(R\)-algebra, an idempotent modulo \(I\cap J\) lifts first
+modulo \(I\), and uniqueness of idempotent lifting modulo the induced henselian ideal of
+\(R/(I\cap J)\) ensures that the lift recovers the prescribed idempotent modulo \(I\cap J\).
+The base change \(D_R\) is smooth, quasi-compact, and separated over \(R\), hence has affine
+diagonal. The henselian lifting theorem \cite[Prop.~2.1.4 and Ex.~2.1.5]{BC}---which applies
+to arbitrary (not necessarily Noetherian) henselian pairs---therefore lifts the morphism to
+\(\Spec R\to D\). This proves the boundary lifting property; passing to filtered colimits
+over the representing stages and applying the comparison of framed correspondences completes
+the proof of~\eqref{eq:spec}.
+\end{proof}
+
+\begin{corollary}\label{cor:framed-localization}
+Over the field \(k\), there is a canonical equivalence
+\(L_{\mot}(i_{\mathrm{pre}}^* P_m)\simeq L_{\Nis}\Sing(i_{\mathrm{pre}}^* P_m)\). Moreover,
+for any smooth integral \(k\)-scheme, evaluation at its function field yields the same
+homotopy groups before and after Nisnevich localization.
+\end{corollary}
+
+\begin{proof}
+The homotopy presheaves of \(\Sing(i_{\mathrm{pre}}^* P_m)\) on smooth \(k\)-schemes are
+\(\A^1\)-invariant, additive, and carry quasi-stable classical framed transfers via the
+functor \(\lambda\) from classical to tangentially framed correspondences, which sends the
+suspension correspondence \(\sigma_X\) to the identity and preserves sums of correspondences
+with disjoint supports (see the discussion following \cite[Thm.~3.4.8]{EHKSY}). By
+\cite[Prop.~3.2.14]{EHKSY}, forgetting framed transfers commutes with Nisnevich and motivic
+localization. Strict \(\A^1\)-invariance over an arbitrary field \cite[Thm.~7.1]{Druzhinin}
+therefore applies to the Nisnevich sheafifications of these homotopy presheaves.
+
+Moreover, \(i_{\mathrm{pre}}^* P_m\) is objectwise connective: its right adjoint (restriction
+along base change) preserves objectwise coconnective presheaves, so \(i_{\mathrm{pre}}^*\)
+preserves objectwise connective presheaves by orthogonality in the objectwise
+\(t\)-structure, and geometric realization also preserves connectivity. For any smooth
+\(k\)-scheme \(T\), the Nisnevich descent spectral sequences on \(T\) and \(T\times\A^1_k\)
+have bounded cohomological dimension and hence converge strongly (alternatively, one may use
+Postnikov truncations and finite Krull dimension on each smooth \(k\)-scheme). It follows
+that \(L_{\Nis}\Sing(i_{\mathrm{pre}}^* P_m)\) is already \(\A^1\)-invariant, hence agrees
+with \(L_{\mot}(i_{\mathrm{pre}}^* P_m)\).
+
+Finally, at the generic point of a smooth integral \(k\)-scheme, any \'etale neighborhood
+admitting a rational section acquires a section over a nonempty Zariski open by finite
+presentation. Thus the Nisnevich stalk at the function field is simply the colimit over
+nonempty Zariski opens, and evaluation there induces the same homotopy groups before and
+after Nisnevich localization.
+\end{proof}
+
+\subsection{Stabilization}\label{sec:stable}
+
+\begin{lemma}\label{lem:torus}
+Let \(E\) be a Nisnevich-local \(\A^1\)-invariant presheaf of spectra over a field \(k\).
+For every \(l\ge0\) and every \(s\in\Z\), the restriction map
+\[
+ \pi_s E(\Gm^l)\longrightarrow \pi_s E\big(k(x_1,\ldots,x_l)\big)
+\]
+is injective.
+\end{lemma}
+
+\begin{proof}
+We prove more generally that for every smooth \(k\)-scheme \(T\) and every nonzero Laurent
+polynomial \(h\in k[x_1^{\pm1},\ldots,x_l^{\pm1}]\), restriction from \(T\times\Gm^l\) to
+\(T\times D(h)\) is injective on \(\pi_s E\). We induct on \(l\), the case \(l=0\) being
+trivial. For \(l\ge1\), multiply \(h\) by a Laurent monomial so that it becomes a polynomial
+\(\widetilde h\) in \(x_l\) whose constant term \(c\in k[x_1^{\pm1},\ldots,x_{l-1}^{\pm1}]\)
+is nonzero. Applying the induction hypothesis with parameter scheme \(T\times\Gm\) shows that
+restriction to \(T\times W\times\Gm\) is injective on \(\pi_s E\), where
+\(W=D(c)\subseteq\Gm^{l-1}\).
+
+Inside \(\A^1_W\), the closed subscheme \(F=V(\widetilde h)\) is disjoint from the zero
+section because \(c\) is invertible on \(W\). Zariski excision identifies
+\(\mathbb G_{m,W}/(\mathbb G_{m,W}\setminus F)\) with \(\A^1_W/(\A^1_W\setminus F)\). The
+quotient map from \((\mathbb G_{m,W})_+\) factors through \((\A^1_W)_+\), and
+\(\A^1\)-contraction onto the zero section provides a null-homotopy. Smashing with \(T_+\)
+and passing to the resulting fiber sequence shows that restriction from
+\(T\times\mathbb G_{m,W}\) to \(T\times(\mathbb G_{m,W}\setminus F)\) is injective on
+\(\pi_s E\). Since \(\mathbb G_{m,W}\setminus F=D(c\widetilde h)\subseteq D(h)\), it follows
+that restriction from \(T\times\Gm^l\) to \(T\times D(h)\) is injective on \(\pi_s E\),
+completing the induction. As principal opens are cofinal at the generic point of \(\Gm^l\),
+passing to the filtered colimit gives injectivity into \(\pi_s E(k(x_1,\ldots,x_l))\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:link}]
+Set \(D_m=L_{\mot}(i_{\mathrm{pre}}^* P_m)\) in framed \(S^1\)-spectra over \(k\). Fix
+\(l\ge0\) and evaluate \(D_m\) at the function field \(k(x_1,\ldots,x_l)\) of the split
+\(l\)-torus \(\mathbb G_{m,k}^l\). Principal affine opens \(W_0\subseteq\mathbb G_{m,k}^l\)
+form a cofinal system of neighborhoods of the generic point. Lifting the defining polynomial
+from \(k\) to \(A\) yields a smooth affine \(A\)-scheme \(W\) of relative dimension \(l\)
+with closed fiber \(W_0\). In simplicial degree \(p\), each affine \'etale neighborhood \(V\)
+in the henselization system of \(U_p\) has generic fiber \(V_K\) smooth affine over \(K\) of
+dimension at most \(l+p\). For \(u<0\), we have \(\pi_u P_m(U_p)=0\) by definition of
+\(P_m\); for \(u\ge0\), Proposition~\ref{prop:affine} gives \(\pi_u P_m(U_p)=0\) whenever
+\(m>C+l+p+u\). In total degree \(s\) of the skeletal spectral sequence for the connective
+simplicial spectrum \(p\mapsto P_m(U_p)\), every contributing term satisfies \(p+u=s\) with
+\(0\le p\le s\), and the first-quadrant spectral sequence converges strongly. Taking
+\(m=N+l\), the vanishing condition becomes \(N>C+s\), independent of \(l\) and \(p\); for
+\(s<0\), connectivity gives vanishing for all \(N\ge0\). Passing to the colimit over \(W_0\)
+and combining Proposition~\ref{prop:spec} with Corollary~\ref{cor:framed-localization} yields
+\begin{equation}\label{eq:generic-vanishing}
+ \pi_s D_{N+l}\big(k(x_1,\ldots,x_l)\big)=0
+\end{equation}
+whenever \(s\ge0\) and \(N>C+s\), or \(s<0\) and \(N\ge0\).
+
+By Lemma~\ref{lem:torus},~\eqref{eq:generic-vanishing} implies
+\(\pi_s D_{N+l}(\Gm^l)=0\). Since the unit section \(\Spec k\to\Gm\) splits off \(\one_k\)
+from \((\Gm)_+\), the smash power \(G^{\wedge l}\) is a direct summand of \((\Gm^l)_+\), so
+the mapping group out of \(G^{\wedge l}\) is a direct summand of that out of \((\Gm^l)_+\).
+In \(\SH^{S^1,\mathrm{fr}}(A)\), the \(\Omega_G\)-spectrum representing \(G^N j_* M_K\) has
+\(l\)-th level \(H_{N+l}\). Applying \(i^*\) levelwise yields a \(G\)-prespectrum in
+\(\SH^{S^1,\mathrm{fr}}(k)\) whose \(G\)-spectrification represents \(G^N i^* j_* M_K\) by
+framed reconstruction \cite[Lem.~16 and Thm.~18]{HoyFramed}, \cite[\S\S3.2 and~3.5]{EHKSY};
+by Proposition~\ref{prop:connective}, its \(l\)-th level is canonically identified with
+\(D_{N+l}=L_{\mot}(i_{\mathrm{pre}}^* P_{N+l})\).
+
+Evaluating maps out of the simplicial sphere \(S^{s,0}\), the \(G\)-spectrification is
+computed by the sequential colimit of the \(l\)-fold \(G\)-loops \(\Omega_G^l D_{N+l}\).
+Here \(\Omega_G\) commutes with filtered colimits in \(\SH^{S^1,\mathrm{fr}}(k)\): on a
+smooth \(k\)-scheme \(T\), \((\Omega_G F)(T)\) is the fiber of restriction along the unit
+section \(T\to T\times\Gm\), and filtered colimits preserve Nisnevich excision squares,
+\(\A^1\)-invariance, and fibers of spectra. The sequential colimit formula for
+\(G\)-spectrification is \cite[Lem.~D.3]{DKO}, using that cyclic symmetry of \(G\) is
+inherited from \(\mathbb P^1\simeq S^1\wedge G\) after simplicial stabilization. By
+adjunction, maps in \(\SH^{S^1,\mathrm{fr}}(k)\) out of the free framed suspension of
+\(G^{\wedge l}\) agree with maps out of \(G^{\wedge l}\) into the underlying presheaf
+\(D_{N+l}\), which vanish by~\eqref{eq:generic-vanishing} and Lemma~\ref{lem:torus}. This
+proves Theorem~\ref{thm:link}.
+\end{proof}
+
+\section{The dyadic tower on arithmetic schemes}\label{sec:dyadic-tower}
+
+\subsection{Uniform bounds on valuation rings}
+
+Set \(S=\Spec\Z_{(2)}\), \(R_0=\Z_{(2)}[x]/(x^2+x+2)\), and \(K_0=\Q(\sqrt{-7})\). The
+discriminant \(-7\) is a unit in \(\Z_{(2)}\), and \(x^2+x+2\equiv x(x+1)\pmod 2\) has two
+distinct roots in \(\F_2\); hence \(\{\Spec R_0\to S,\;\Spec\Q\to S\}\) is a Nisnevich cover
+of \(S\). For each \(S\)-scheme \(X\) and fixed integers \(n,a,b\), define the mapping
+spectrum
+\[
+ F_n^{a,b}(X)=\Map_{\SH(X)}(S^{a,b},G^n M_X).
+\]
+For fixed \(n,a,b\), the functor \(F_n^{a,b}\) is a finitary cdh sheaf on qcqs
+schemes over \(S\) \cite[Lem.~3.4.1]{EHIKcdh} and satisfies integral Milnor excision
+\cite[Cor.~1.2]{EHIKmilnor}, as it is represented by the pullback of \(S^{-a,-b}G^n M\).
+
+The resolution needed in this section is the characteristic-\(2\) case of
+Hypothesis~\ref{hyp:res}, applied to integral schemes of finite type over \(\F_2\).
+It enters when a valuation ring is approximated by smooth algebras.
+
+\begin{lemma}\label{lem:val}
+Fix integers \(a,b\) and nonnegative integers \(r,t\). Assume the characteristic-\(2\) case of
+Hypothesis~\ref{hyp:res}. Then there exists \(n_0=n_0(a,b,r,t)\) such that for every \(n\ge n_0\)
+and every valuation ring \(R\) over \(R_0\) of rank at most \(r\) whose residue fields at all
+prime ideals have transcendence degree at most \(t\) over the relevant ground field
+(\(K_0\) or \(\F_2\)), we have \(\pi_0 F_n^{a,b}(R)=0\).
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on the rank \(r\).
+
+\emph{Rank \(0\) (fields).} For any field \(F/K_0\) of transcendence degree at most \(t\), we
+have \(\cd_2 F\le t+2\), because \(K_0\) is a totally imaginary number field
+(\(\cd_2 K_0\le2\)) and cohomological dimension obeys the transcendence-degree bound and
+monotonicity under algebraic extensions \cite[Ch.~II, \S4.2 Prop.~11 and \S4.4 Prop.~13]{Serre}.
+Applying Proposition~\ref{prop:affine} with \(d=0\), \(m=n-b\), and \(u=a-b\) gives
+\(\pi_0 F_n^{a,b}(F)=0\) uniformly for all \(n>b+t+2+\max(a-b,0)\). For fields \(F/\F_2\) of
+transcendence degree at most \(t\), \cite[Cor.~D.2]{BEMattis} yields a uniform lower bound on
+\(n\) ensuring \(\pi_0 F_n^{a,b}(F)=0\): in their notation, take contraction index \(0\),
+homotopy degree \(a-b\le\max(a-b,0)\), and \(E=G^{n-b}M_{\F_2}\), which is \(2\)-primary
+torsion and lies in \(G^{n-b}\SH(\F_2)^{\veff}\) (nonnegative powers of \(G\) preserve very
+effectivity, since \(G=\cofib(\one\to(\Gm)_+)\) and \(\SH^{\veff}\) is closed under smash
+products and cofibers). For non-finitely generated extensions, field evaluation commutes with
+the filtered union of finitely generated subextensions over \(\F_2\).
+
+\emph{Mixed-characteristic rank \(1\).} Let \(A\) be a rank-one valuation ring of mixed
+characteristic \((0,2)\) over \(R_0\) whose fraction field \(K\) and residue field \(k\) have
+transcendence degrees at most \(t\) over \(K_0\) and \(\F_2\), respectively. The closed
+immersion \(i:\Spec k\hookrightarrow\Spec A\) has quasi-compact open complement
+\(j:\Spec K=D(2)\hookrightarrow\Spec A\), so the localization theorem applies. Applied to
+\(G^n M_A\), the open--closed gluing pullback square (whose bottom-right term is
+\(i_*i^*j_*G^n M_K\simeq i_* G^n i^* j_* M_K\), using invertibility of \(G\)) yields an exact
+sequence with \(s=a-b\) and \(N=n-b\):
+\[
+ [S^{s+1,0},G^N i^*j_* M_K]\ \longrightarrow\
+ \pi_0 F_n^{a,b}(A)\ \longrightarrow\
+ \pi_0 F_n^{a,b}(K)\oplus\pi_0 F_n^{a,b}(k).
+\]
+For \(n\) sufficiently large in terms of \(a,b,t\), Theorem~\ref{thm:link} gives the
+vanishing of the left-hand group and the field estimates give the vanishing of the right-hand
+groups, so \(\pi_0 F_n^{a,b}(A)=0\). This holds for an arbitrary rank-one value group, and
+\(A\) itself need not be henselian (the henselizations in Subsections~\ref{sec:connective}
+and~\ref{sec:specialization} are applied only to the auxiliary schemes and pairs).
+
+\emph{Equicharacteristic valuation rings.} Let \(R\) be an equicharacteristic valuation ring
+over \(R_0\) with \(\trdeg(\Frac R/k_*)\le t\), where \(k_*=\F_2\) in characteristic \(2\)
+and \(k_*=K_0=R_0[1/2]\) in characteristic \(0\) (since \(2\) is invertible in \(R\) in
+equicharacteristic \(0\)). For every finitely generated \(k_*\)-subalgebra \(B\subset R\),
+resolve the reduced integral scheme \(\Spec B\) along its singular locus (using
+Hypothesis~\ref{hyp:res} in characteristic \(2\)): \(\Spec B\) is excellent, its singular
+locus is closed and nowhere dense because \(k_*\) is perfect, and every
+positive-characteristic residue field is finitely generated over \(\F_2\), hence \(F\)-finite.
+By the valuative criterion of properness, the \(\Frac R\)-point of the birational resolution
+extends to an \(R\)-point, whose image is contained in any affine open \(\Spec B'\) around
+its center. This gives a factorization \(B\to B'\to R\) through a smooth \(k_*\)-algebra
+\(B'\) of dimension at most \(t\) (regular schemes of finite type over a perfect field are
+smooth).
+
+For any smooth affine \(k_*\)-scheme \(W\) of dimension at most \(t\), a Nisnevich stalk of
+\(W\) is computed on a henselian local essentially smooth \(k_*\)-scheme \(X\), whose
+function field is algebraic over the function field of a component of \(W\) and hence has
+transcendence degree at most \(t\) over \(k_*\). Applying \cite[Prop.~3.6]{BK} over \(k_*\)
+to \(\Omega^\infty\Sigma^{-i}F_n^{a,b}\) injects \(\pi_i F_n^{a,b}(X)\) into its value on the
+function field of \(X\). The field estimates in bidegrees \((a+i,b)\) for \(0\le i\le t\)
+therefore annihilate all Nisnevich stalks of \(\pi_i F_n^{a,b}\) for a single uniform lower
+bound on \(n\). Since \(W\) has Nisnevich cohomological dimension at most \(t\), the
+Nisnevich descent spectral sequence gives \(\pi_0 F_n^{a,b}(W)=0\). By finitarity, any class
+in \(\pi_0 F_n^{a,b}(R)\) descends to some finitely generated \(B\subset R\), hence vanishes
+upon pullback to \(B'\) and therefore in \(R\).
+
+\emph{Induction on rank \(r>1\).} Let \(R\) be a valuation ring of finite rank \(r>1\) over
+\(R_0\). Choosing any intermediate prime ideal \((0)\subsetneq\mathfrak p\subsetneq\mathfrak m_R\)
+expresses \(R\) as the Milnor pullback of \(R_{\mathfrak p}\) and \(R/\mathfrak p\) over
+\(\kappa(\mathfrak p)\). Both \(R_{\mathfrak p}\) and \(R/\mathfrak p\) are valuation rings
+of strictly smaller rank, and their prime residue fields are a subset of those of \(R\).
+Integral Milnor excision yields an exact sequence involving \(\pi_0 F_n^{a,b}\) of the two
+smaller-rank valuation rings and
+\(\pi_1 F_n^{a,b}(\kappa(\mathfrak p))=\pi_0 F_n^{a+1,b}(\kappa(\mathfrak p))\). Induction on
+\(r\) completes the proof.
+\end{proof}
+
+\subsection{Finite-stage vanishing on arithmetic models}
+
+\begin{proposition}\label{prop:ft}
+Fix \(a,b\in\Z\) and \(d\ge0\), and assume Hypothesis~\ref{hyp:res} in characteristic \(2\).
+Then \(\pi_0 F_n^{a,b}(X)=0\) for all sufficiently large \(n\), uniformly over all separated
+finite-type \(R_0\)-schemes \(X\) of dimension at most \(d\).
+\end{proposition}
+
+\begin{proof}
+We first show that for an integral separated finite-type \(R_0\)-scheme \(X\) of dimension at
+most \(d\), there is a uniform bound on \(n\) such that every class in \(\pi_0 F_n^{a,b}(X)\)
+vanishes upon pullback to some integral proper modification \(X'\to X\). Form the Zariski
+sheaf of spectra \(\mathrm{cl}_{\mathrm{rh}}F_n^{a,b}\) on the Riemann--Zariski space
+\(\RZ(X)\) \cite[\S\S2.2--2.4, Prop.~2.4.3 and proof of Thm.~2.4.15]{EHIKcdh}. Its global
+sections are the filtered colimit of \(F_n^{a,b}(X')\) over proper birational modifications
+\(X'\to X\), and its stalk at a valuation \(v\in\RZ(X)\) is \(F_n^{a,b}(\mathcal O_v)\),
+since \(\mathcal O_v\) is the filtered union of the local rings at the centers of \(v\) on
+proper modifications; for spectra, these formulas follow levelwise from the space-level
+statements and the fact that filtered colimits preserve finite limits.
+
+Every valuation ring \(\mathcal O_v\) with center on \(X\) has rank at most \(d\), since the
+valuative dimension of a Noetherian scheme equals its Krull dimension. The function field
+\(K(X)\) has transcendence degree at most \(d\) over \(K_0\) when \(X\) is horizontal
+(dominant over \(R_0\), by passing to the generic fiber \(X_{K_0}\)) and over \(\F_2\) when
+\(X\) is vertical (supported over a closed point of \(R_0\)). For any prime ideal
+\(\mathfrak p\) of \(\mathcal O_v\), the restriction of the coarsening
+\((\mathcal O_v)_{\mathfrak p}\) to the ground field is either trivial or the valuation at a prime of \(K_0\) above \(2\).
+In the latter case the residue field is \(\F_2\), since \(2\) splits in \(K_0\).
+The valuation transcendence inequality bounds the transcendence degree of
+\(\kappa(\mathfrak p)\) over the residue field of the restricted valuation by
+the transcendence degree of \(K(X)\) over the ground field. Thus the bound \(d\)
+works at every prime. Lemma~\ref{lem:val} applied
+in bidegrees \((a+i,b)\) for \(0\le i\le d\) therefore implies the vanishing of the stalks
+\(\pi_i F_n^{a,b}(\mathcal O_v)\) above a bound depending only on \(a,b,d\).
+Since \(\RZ(X)\) has homotopy dimension at most \(d\), the Zariski descent spectral sequence
+gives \(\colim_{X'\to X}\pi_0 F_n^{a,b}(X')=0\), establishing the claim.
+
+We now prove the proposition by induction on \(d\) simultaneously for all bidegrees
+\((a,b)\). At each step, replace \(X\) by \(X_{\red}\): the localization theorem for a closed
+immersion with empty open complement identifies \(\SH(X)\simeq\SH(X_{\red})\). When \(d=0\),
+\(X_{\red}\) is a finite disjoint union of spectra of fields, so the rank-\(0\) case of
+Lemma~\ref{lem:val} applies. For \(d>0\) and \(X\) integral, given a class
+\(\alpha\in\pi_0 F_n^{a,b}(X)\) vanishing on a proper birational modification \(X'\to X\),
+choose a nowhere dense closed subscheme \(Z\subset X\) outside which \(X'\to X\) is an
+isomorphism, and set \(E=X'\times_X Z\). Both \(Z\) and \(E\) have dimension strictly less
+than \(d\) \cite[Prop.~2.3.2]{EHIKcdh}. By the induction hypothesis in bidegrees \((a,b)\)
+and \((a+1,b)\), there is a uniform bound on \(n\) forcing \(\pi_0 F_n^{a,b}(Z)=0\) and
+\(\pi_1 F_n^{a,b}(E)=0\). The cdh abstract blowup square then yields an injection
+\(\pi_0 F_n^{a,b}(X)\hookrightarrow\pi_0 F_n^{a,b}(X')\), so \(\alpha=0\). For reducible
+\(X_{\red}\), apply the same abstract blowup sequence to the finite morphism from the
+disjoint union of its irreducible components, with center \(Z\) given by the union of their
+pairwise intersections (outside which the components are disjoint). Both \(Z\) and its
+preimage have dimension strictly less than \(d\), completing the induction.
+\end{proof}
+
+\subsection{Vanishing of the inverse tower}
+
+\begin{theorem}\label{thm:tower}
+Assume the characteristic-\(2\) case of Hypothesis~\ref{hyp:res}. For every separated
+finite-type \(S\)-scheme \(Y\), the Moore spectrum \(M_Y\) is \(\eta\)-complete. Equivalently,
+\[
+ V_Y=V(M_Y)\simeq\lim_{n\ge1}G^n M_Y=0
+ \qquad\text{in }\SH(Y),
+\]
+where the transition maps are induced by \(\eta:G\to\one\).
+\end{theorem}
+
+\begin{proof}
+To check \(V_Y=0\), it suffices to test maps out of compact generators
+\(\Sigma^{a,b}\Sigma^\infty_+ W\) for smooth affine \(W\to Y\). By smooth adjunction,
+\(\Map_{\SH(Y)}(\Sigma^{a,b}\Sigma^\infty_+ W,V_Y)\simeq\lim_n F_n^{a,b}(W)\). When \(Y\) is
+separated of finite type over \(R_0\), each smooth affine \(W\to Y\) is separated of finite
+type over \(R_0\), so Proposition~\ref{prop:ft} in bidegrees \((a,b)\) and \((a+1,b)\) gives
+\[
+ \lim_n\pi_0 F_n^{a,b}(W)=0,\qquad
+ \lim\nolimits^1_n\pi_1 F_n^{a,b}(W)=0.
+\]
+The Milnor exact sequence kills \(\pi_0\) of the mapping spectrum. Varying \(a\)
+kills every homotopy group, so generation gives \(V_Y=0\). The dimension bound
+is chosen separately for each smooth affine \(W\). Only finite stages were evaluated
+at valuation rings.
+
+Over \(\Q\), the mod-\(2\) Moore spectrum \(M_{\Q}\) is \(\eta\)-complete by
+\cite[Thm.~5.1]{BHeta} (since \(\vcd_2\Q=\cd_2\Q(i)\le2\)), meaning \(V_{\Q}=0\). For any
+smooth \(\Q\)-scheme \(T\), pullback along \(T\to\Spec\Q\) admits a left adjoint and
+therefore preserves limits, so \(V_T=0\). For a general (possibly singular) separated
+finite-type \(\Q\)-scheme \(T\), fix \(a,b\) and consider the presheaf
+\(T\mapsto\lim_n F_n^{a,b}(T)\). It vanishes on smooth \(\Q\)-schemes, is nil-invariant, and
+sends abstract blowup squares to pullback squares of spectra (since limits commute with
+pullbacks). Resolving each reduced irreducible component in characteristic \(0\) and
+inducting on dimension (using the component blowup square for reducible schemes) shows
+\(\lim_n F_n^{a,b}(T)=0\) for all separated finite-type \(\Q\)-schemes \(T\); testing on
+smooth affine generators yields \(V_T=0\).
+
+Finally, for any separated finite-type \(S\)-scheme \(Y\), pullback along the \'etale (hence
+smooth) Nisnevich cover \(\{Y_{R_0}\to Y,\;Y_{\Q}\to Y\}\) preserves limits and is jointly
+conservative. Thus \(V_Y=0\).
+\end{proof}
+
+\subsection{Proof of integral sphere purity}\label{sec:sphere-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sphere}]
+Let \(S=\Spec\Z_{(2)}\), and consider a regular closed pair \(i:Z\hookrightarrow X\)
+with \(X\) separated and of finite type over \(S\). The closed subscheme \(Z\)
+is also separated and of finite type over \(S\). Theorem~\ref{thm:tower}
+therefore gives \(V_X=V_Z=0\). The cofiber sequence \eqref{eq:vt} gives
+\(i^\triangle M_X=0\). By Proposition~\ref{prop:eta}, this is \(C_i/2=0\),
+so multiplication by \(2\) on \(C_i\) is an equivalence. It follows that
+\(C_i\simeq C_i[1/2]=0\). Thus the canonical integral sphere purity map is
+an equivalence on these models.
+
+For a regular local pair essentially of finite type over \(S\), spread the ideal
+of the immersion to an affine finite-type model. The ambient scheme and its
+closed subscheme are regular at the specified point. Their regular loci are open
+by excellence, so after shrinking the ambient scheme around the point we have a
+regular closed pair of finite type over \(S\). Passage to the local pair preserves
+the canonical purity equivalence by pro-\'etale base change \cite[Prop.~B.12]{DFJK}. Lemma~\ref{lem:approx} then
+gives purity on every regular local pair of mixed characteristic \((0,2)\) by
+transverse approximation of the pair and its purity map.
+
+At a point of a general regular Noetherian closed pair, the corresponding
+local pair is now pure in mixed characteristic \((0,2)\), is pure at odd residue
+characteristic in mixed characteristic by Proposition~\ref{prop:eta}, and is
+pure in equal characteristic by \cite[Thm.~C.1]{DFJK}. The localized cofiber
+is the cofiber of the canonical map for the local pair. Conservativity of
+pullback to residue fields gives \(C_i=0\) on all of \(Z\)
+\cite[Lem.~2.15]{Jin}.
+\end{proof}
+
+The tensor formula for the purity map now gives \(i^\triangle E_X=0\) for
+every cellular absolute coefficient \(E\). In particular, let \(Y\) be a
+regular flat finite-type \(S\)-scheme whose reduced special fiber is a strict
+normal-crossings divisor. For each irreducible component \(D\) of this divisor,
+write \(i_D:D\hookrightarrow Y\). Its normal bundle is a line bundle, and for
+\(E=(\one/2)[\eta^{-1}]\) the canonical map
+\[
+ \Th_D(-N_{D/Y})\otimes E_D\longrightarrow i_D^!E_Y
+\]
+is an equivalence on the entire component, including its intersections with
+the other components.
 
 \appendix
-\section{Cohomology with support on proper modifications}\label{sec:finite}
-This appendix describes the classes in \(H^{a,j}_w(W;\F_p)\) with \(a\ge j+2\) by the
-cohomology of an abelian sheaf on a modification of \(W\) (Lemma~\ref{lem:colimit}), and
-computes their pullback to a resolution (Lemma~\ref{lem:pull}).
+\section{A second proof by deformation to the normal cone}\label{app:second}
+The proof below replaces the coniveau argument in Subsection~\ref{sec:coniveau}. We first
+represent a supported class on a single modification and identify its pullback to a
+resolution. Deformation to the normal cone then gives the high-degree vanishing required
+by Proposition~\ref{prop:criterion}.
 
-In both appendices fix a prime \(p\) and put \(S=\Spec\Z_{(p)}\). Let \(W=\Spec R\) be a
+\subsection{Cohomology with support on proper modifications}\label{sec:finite}
+Fix a prime \(p\) and put \(S=\Spec\Z_{(p)}\). Let \(W=\Spec R\) be a
 regular local scheme of positive dimension \(d\), flat and essentially
 of finite type over \(S\), with closed point \(w=\Spec k\) of characteristic \(p\). Put
 \(U=W\setminus\{w\}\). For a finitely presented \(W\)-scheme \(X\) let
@@ -1065,33 +1594,8 @@ gives a fiber sequence
  \mathcal P_j(X)\longrightarrow R\Gamma_{X_w}(X,\F_p(j))\longrightarrow R\Gamma(X_w,\F_p(j)).
 \end{equation}
 
-We first recall the properties of \(\F_p(j)\) that we use. On quasi-compact and
-quasi-separated \(\Z_{(p)}\)-schemes there are natural identifications
-\begin{equation}\label{eq:syntomic}
- \F_p(j)\simeq \Z(j)^{\mathrm{cdh}}/p
-       \simeq L_{\mathrm{cdh}}\tau_{\le j}^{\mathrm{obj}}\F_p(j)^{\mathrm{syn}}
-       \qquad(j\ge0).
-\end{equation}
-Here \(\Z(j)^{\mathrm{cdh}}\) is the cdh-local motivic complex of \cite{BEM},
-\(\F_p(j)^{\mathrm{syn}}\) is mod-\(p\) syntomic cohomology,
-\(\tau^{\mathrm{obj}}_{\le j}\) is the truncation of this presheaf ring by ring, and
-\(L_{\mathrm{cdh}}\) is cdh sheafification. Indeed, \cite[Thm.~3.6]{Chen} establishes the
-condition \(\mathrm{Val}(\Z,p,j)\) of \cite[\S8.1]{BEM} for every prime \(p\) and every
-\(j\ge0\). The first identification is then \cite[Cor.~9.4]{BEM} over \(\Spec\Z\), which
-has finite valuative dimension, reduced modulo \(p\). The second is
-\cite[Thm.~7.16 and Lem.~5.44(2)]{BEM}; the Nisnevich sheafification of the truncated
-syntomic presheaf that appears there is absorbed by the subsequent cdh sheafification.
-No Noetherian hypothesis is involved, so \eqref{eq:syntomic} applies to non-Noetherian
-valuation rings and to their fraction fields. Both identifications are functorial in the
-ring.
-
-In particular \(\F_p(j)\) is a cdh sheaf and it is finitary, that is, it commutes with
-filtered colimits of rings. It also satisfies \emph{Milnor excision}
-\cite[Thm.~7.21]{BEM}, \cite[Cor.~3.7]{Chen}: for rings \(A_1,A_2,C\) with maps
-\(A_i\to C\), at least one of which is surjective, the complex of \(A_1\times_C A_2\) is
-the homotopy pullback of the complexes of \(A_1\), \(A_2\) and \(C\). This is proved for
-the integral complexes \(\Z(j)\), and reduction modulo \(p\) is exact, so it holds for
-\(\F_p(j)\), again without a Noetherian hypothesis. The base changes \(X\mapsto X_U\) and
+By \eqref{eq:syntomic} and the finitarity stated there, \(\F_p(j)\) is a finitary
+cdh sheaf. The base changes \(X\mapsto X_U\) and
 \(X\mapsto X_w\) preserve cdh covers, and \(U\) is quasi-compact, so \(\mathcal P_j\) is a
 finitary cdh sheaf as well.
 
@@ -1139,21 +1643,21 @@ of \(\Spec V\) is \(\Spec V/tV\). Since \(\F_p(j)\) is insensitive to nilpotents
 complex agrees with that of \(\Spec(V/Q)\). Combining these identifications gives
 \begin{equation}\label{eq:valuation}
  \mathcal P_j(V)\simeq\fib\!\left(R\Gamma(D,\F_p(j))\longrightarrow
-                     R\Gamma(\fr D,\F_p(j))\oplus R\Gamma(\kappa(D),\F_p(j))\right).
+                     R\Gamma(\Frac D,\F_p(j))\oplus R\Gamma(\kappa(D),\F_p(j))\right).
 \end{equation}
 We claim that \eqref{eq:valuation} is concentrated in degree \(j+1\). All three complexes
 on the right vanish above degree \(j\), and \(R\Gamma(\kappa(D),\F_p(j))\) is concentrated
 in degree \(j\), because the residue field of \(D\) has characteristic \(p\) (note that
 \(p\in tV\)). So it suffices to show that the restriction map
-\(R\Gamma(D,\F_p(j))\to R\Gamma(\fr D,\F_p(j))\) is an isomorphism on cohomology in
+\(R\Gamma(D,\F_p(j))\to R\Gamma(\Frac D,\F_p(j))\) is an isomorphism on cohomology in
 degrees below \(j\) and injective in degree \(j\).
 
-Suppose first that \(D\) has mixed characteristic. Then \(D[1/p]=\fr D\), because \(D\)
+Suppose first that \(D\) has mixed characteristic. Then \(D[1/p]=\Frac D\), because \(D\)
 has rank one. The condition \(\mathrm{Val}(\Z,p,j)\) of \cite[\S8.1, (8.1)]{BEM} says
 precisely that the cofiber of the map from the mod-\(p\) syntomic cohomology of \(D\) to
 the \'etale cohomology of \(D[1/p]\) with coefficients in \(\mu_p^{\otimes j}\) lies in
 \(D^{\ge j}\). So this map is an isomorphism in degrees below \(j\) and injective in
-degree \(j\). By \eqref{eq:syntomic}, the motivic complexes of \(D\) and of \(\fr D\) are
+degree \(j\). By \eqref{eq:syntomic}, the motivic complexes of \(D\) and of \(\Frac D\) are
 the truncations in degrees \(\le j\) of the corresponding syntomic complexes; no
 sheafification is needed, because every cdh cover of the spectrum of a henselian valuation
 ring has a section. The restriction map on motivic cohomology therefore has the same
@@ -1224,6 +1728,14 @@ vanish. Its edge map from the row \(s=0\), which is induced by
 By the equivalence \(b^*:\mathcal P_j(W)\simeq\mathcal P_j(B)\), the abutment is
 \(H^{j+1+r}(\mathcal P_j(W))\) for every \(B\). This proves \eqref{eq:colim}.
 \end{proof}
+
+The description \eqref{eq:colim} strengthens Proposition~\ref{prop:cover} to a Zariski
+cover. For \(a>j+1\), a supported class lifts uniquely to \(H^a(\mathcal P_j(W))\),
+and the corresponding class on one modification has positive Zariski cohomological degree
+\(a-j-1\). A positive-degree cohomology class of an abelian sheaf vanishes Zariski
+locally, since the sheafification of \(O\mapsto H^r(O,\mathcal F)\) is zero for \(r>0\).
+Pullback and forgetting the closed-fiber trivialization give the asserted local
+vanishing of the original class.
 
 \begin{lemma}\label{lem:low}
 If \(d>0\), then \(H^{a,j}_w(W;\F_p)=0\) for \(j\ge0\), \(a\le j\).
@@ -1300,11 +1812,8 @@ It follows that
 \end{proof}
 
 
-\section{Vanishing in high degrees by deformation to the normal cone}\label{sec:normal-crossings}
-
-This appendix gives a second proof that the kernel in \eqref{eq:capker} vanishes for
-\(a>j+2\), which is the hypothesis of Proposition~\ref{prop:criterion}. It does not use
-the coniveau argument of Section~\ref{sec:coniveau}. The proof is again an induction on
+\subsection{Vanishing in high degrees}\label{sec:normal-crossings}
+We prove that the kernel in \eqref{eq:capker} vanishes for \(a>j+2\), by induction on
 \(d\). We assume that \(H\) is pure on all regular closed pairs \(Z\hookrightarrow X\)
 essentially of finite type over \(S=\Spec\Z_{(p)}\) such that the local rings of \(X\) at
 the points of \(Z\) have dimension less than \(d\). Once purity is proved at the closed
@@ -1320,7 +1829,7 @@ nonzero class of degree \(a\) in the cofiber \(C_{w/W}(j)\) produces one of degr
 \(a+m\) on a regular local scheme of dimension \(d+m\). Taking \(m\) large makes the term
 \(2j\) harmless.
 
-\subsection{A bound on truncated cohomology of the divisor}
+\subsubsection{A bound on truncated cohomology of the divisor}
 \begin{proposition}\label{prop:snc}
 Assume the induction hypothesis in dimensions less than \(d\). In this proposition, let
 \(W\) be a regular local scheme of mixed characteristic \((0,p)\), flat and essentially of
@@ -1356,7 +1865,7 @@ space over \(P\) is a regular immersion, and \(v\) is smoothable lci of virtual 
 dimension \(-c\). Its fundamental class and the orientation give a map
 \(H_Y\to v^!H_P(c)[2c]\). Applying \(i^!\), composing extraordinary pullbacks along
 \(T\to Y\to P\) and \(T\to w\to P\), and using purity of \(w\hookrightarrow P\), which has
-codimension \(N+c\), we obtain \(\mathcal S_j\to\mathcal D_j\). As in Section~2,
+codimension \(N+c\), we obtain \(\mathcal S_j\to\mathcal D_j\). As in Section~\ref{sec:support},
 constructions on local schemes are obtained by restriction from finite-type models.
 
 We first compute \(\mathcal D_j\). Write \(T_\lambda\) for the irreducible components of
@@ -1416,10 +1925,10 @@ pure for \(H\) by the induction hypothesis. To see what this gives for our map, 
 the two factorizations of \(V_I\to P\), through \(Y'\) and through \(w\). Since
 fundamental classes are compatible with composition, the two factorizations give the same
 fundamental class of \(V_I\to P\), and the one through \(w\) is pure by the arguments of
-the preceding paragraphs. Near \(v\), the map \(V_I\to Y'\) is pure by induction. Hence
-the map induced by \(\mathcal S_j\to\mathcal D_j\) on sections with support in \(V_I\) is
-invertible near \(v\). To pass to the stalk at \((V,v)\), apply the same argument to the
-\'etale neighborhoods of \(v\) and use continuity in their inverse limit. Finally, the map
+the preceding paragraphs. On the local scheme at \(v\), purity for \(V_I\to Y'\) therefore
+identifies the two terms of the comparison on sections with support in \(V_I\).
+Apply this argument to each pointed \'etale neighborhood of \(v\). Continuity at their
+inverse limit gives the comparison on the henselian stalk at \((V,v)\). Finally, the map
 \(\mathcal S_j\to\mathcal D_j\) is compatible with the Mayer--Vietoris filtrations of both
 sides, so it is an isomorphism on the stalk at \((V,v)\) for the whole union. Note that
 this step only uses the induction hypothesis in dimensions less than \(d\), although
@@ -1462,10 +1971,10 @@ sequence of \(\tau_{\le j+1}\mathcal S_j\to\mathcal D_j\to K\) proves
 By \eqref{eq:image}, \(h^*\alpha=0\), and Lemma~\ref{lem:trace} gives \(\alpha=0\).
 \end{proof}
 
-\subsection{Deformation to the normal cone at a closed point}\label{sec:deformation}
+\subsubsection{Deformation to the normal cone at a closed point}\label{sec:deformation}
 
 \begin{lemma}\label{lem:deformation}
-Let \(W\) be as in Section~\ref{sec:criterion}, with \(\dim W=d\).
+Let \(W\) be as in Subsection~\ref{sec:criterion}, with \(\dim W=d\).
 If \(H^a(C_{w/W}(j))\ne0\), then for each \(m\ge0\) there is a regular local
 \(S\)-scheme \(W_m\), flat and essentially of finite type, of dimension \(d+m\), whose
 closed point, again denoted \(w\), has residue field \(\kappa(w)\), such that
@@ -1531,8 +2040,8 @@ over \(S\). Base change along the localization identifies the purity map of \(o\
 \(H^a(C_{w/W}(j))\hookrightarrow H^{a+1}(C_{w/W_1}(j))\). Iterating proves the lemma.
 \end{proof}
 
-\subsection{Conclusion of the second proof}
-We combine the two results. Let \(W\) be as in Section~\ref{sec:criterion}, with
+\subsubsection{Conclusion of the second proof}
+We combine the two results. Let \(W\) be as in Subsection~\ref{sec:criterion}, with
 \(d=\dim W\ge2\). Let \(j\ge0\) and \(a-j\ge3\), and suppose \(H^a(C_{w/W}(j))\ne0\).
 Choose \(m\) with \(N=d+m>j\) and \(a+m>2j\). Lemma~\ref{lem:deformation} gives a regular
 local scheme \(W_m\) of dimension \(N\) with \(H^{a'}(C_{w/W_m}(j))\ne0\), where
@@ -1555,82 +2064,154 @@ Proposition~\ref{prop:criterion} now gives Theorem~\ref{thm:point} in dimension 
 the argument of Corollary~\ref{cor:pairs} then gives purity for pairs, which completes the
 induction.
 
-
-\section*{Acknowledgment of AI assistance}
-OpenAI Codex assisted with the development of the arguments, the preparation of the text,
-and the typesetting.
+\section*{Acknowledgment}
+OpenAI Codex assisted with the development of the
+arguments, the preparation of the text, and the typesetting.
 
 \begin{thebibliography}{99}
-\bibitem{Bac18} T. Bachmann, \emph{Motivic and real \'etale stable homotopy theory},
-Compos. Math. \textbf{154} (2018), 883--917.
-\bibitem{Bac22} T. Bachmann, \emph{\(\eta\)-periodic motivic stable homotopy theory over
-Dedekind domains}, J. Topol. \textbf{15} (2022), 950--971.
-\bibitem{CHN24} B. Calm\`es, Y. Harpaz and D. Nardin, \emph{A motivic spectrum
-representing Hermitian \(K\)-theory}, \href{https://arxiv.org/abs/2402.15136}{arXiv:2402.15136}.
-\bibitem{CD19} D.-C. Cisinski and F. D\'eglise, \emph{Triangulated categories of mixed
-motives}, Springer Monographs in Mathematics, Springer, 2019.
-\bibitem{Fuj02} K. Fujiwara, \emph{A proof of the absolute purity conjecture (after
-Gabber)}, in \emph{Algebraic geometry 2000, Azumino}, Adv. Stud. Pure Math. \textbf{36},
-Math. Soc. Japan, 2002, 153--183.
-\bibitem{ILO14} L. Illusie, Y. Laszlo and F. Orgogozo, \emph{Travaux de Gabber sur
-l'uniformisation locale et la cohomologie \'etale des sch\'emas quasi-excellents},
-Ast\'erisque \textbf{363--364} (2014).
-\bibitem{RS25} O. R\"ondigs and M. Spitzweck, \emph{Absolute purity for the motivic sphere
-spectrum over discrete valuation rings}, preprint (2025).
-\bibitem{SGA5} A. Grothendieck et al., \emph{Cohomologie \(\ell\)-adique et fonctions \(L\)
-(SGA 5)}, Lecture Notes in Math. \textbf{589}, Springer, 1977.
 \bibitem{BEM} T. Bachmann, E. Elmanto and M. Morrow, \emph{\(\A^1\)-invariant motivic
 cohomology of schemes}, \href{https://arxiv.org/abs/2508.09915}{arXiv:2508.09915}.
-\bibitem{BEMattis} T. Bachmann, A. Engelmann and K. Mattis, \emph{Monadic resolutions
-for generalized spaces}, \href{https://arxiv.org/abs/2511.07064}{arXiv:2511.07064}.
+
+\bibitem{BEO} T. Bachmann, E. Elmanto and P. A. {\O}stv{\ae}r, \emph{On \'etale motivic
+spectra and Voevodsky's convergence conjecture},
+\href{https://arxiv.org/abs/2003.04006}{arXiv:2003.04006}.
+
+\bibitem{BEMattis} T. Bachmann, A. Engelmann and K. Mattis, \emph{Monadic resolutions for
+generalized spaces}, \href{https://arxiv.org/abs/2511.07064}{arXiv:2511.07064}.
+
 \bibitem{BHchar} T. Bachmann and M. J. Hopkins, \emph{Motivic Eilenberg--Mac Lane
 spaces at the characteristic}, \href{https://arxiv.org/abs/2611.02320}{arXiv:2611.02320}.
+
 \bibitem{BHeta} T. Bachmann and M. J. Hopkins, \emph{\(\eta\)-periodic motivic stable
 homotopy theory over fields}, \href{https://arxiv.org/abs/2005.06778}{arXiv:2005.06778}.
+
 \bibitem{BO} T. Bachmann and P. A. {\O}stv{\ae}r, \emph{Topological models for stable
 motivic invariants of regular number rings}, Forum Math. Sigma \textbf{10} (2022), e1.
+
 \bibitem{BK} T. Bouis and A. Kundu, \emph{\(\A^1\)-connectivity of motivic spaces},
 \href{https://doi.org/10.1017/S147474802610190X}{J. Inst. Math. Jussieu} (2026).
+
+\bibitem{BC} A. Bouthier and K. \v{C}esnavi\v{c}ius, \emph{Torsors on loop groups and the
+Hitchin fibration}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{55} (2022), 791--864,
+\href{https://arxiv.org/abs/1908.07480}{arXiv:1908.07480}.
+
+\bibitem{CHN24} B. Calm\`es, Y. Harpaz and D. Nardin, \emph{A motivic spectrum
+representing Hermitian \(K\)-theory}, \href{https://arxiv.org/abs/2402.15136}{arXiv:2402.15136}.
+
 \bibitem{Chen} X. Chen, \emph{Rigid homotopy presheaves with transfers and obstructions
 to convergence of \(\mathrm{MGL}\) and effectivity},
 \href{https://arxiv.org/abs/2611.39054}{arXiv:2611.39054}.
+
+\bibitem{CD19} D.-C. Cisinski and F. D\'eglise, \emph{Triangulated categories of mixed
+motives}, Springer Monographs in Mathematics, Springer, 2019.
+
 \bibitem{CM} D. Clausen and A. Mathew, \emph{Hyperdescent and \'etale \(K\)-theory},
+Invent. Math. \textbf{225} (2021), 981--1076,
 \href{https://arxiv.org/abs/1905.06611}{arXiv:1905.06611}.
+
 \bibitem{Deg} F. D\'eglise, \emph{Orientation theory in arithmetic geometry},
 Proceedings of the International Colloquium (Mumbai, 2016), Hindustan Book Agency, 2018,
 239--347, \href{https://arxiv.org/abs/1111.4203}{arXiv:1111.4203}.
-\bibitem{DFJK} F. D\'eglise, J. Fasel, F. Jin and A. A. Khan,
-\emph{On the rational motivic homotopy category}, J. \'Ec. polytech. Math. \textbf{8} (2021),
-533--583, \href{https://arxiv.org/abs/2005.10147}{arXiv:2005.10147}.
+
+\bibitem{DFJK} F. D\'eglise, J. Fasel, F. Jin and A. A. Khan, \emph{On the rational motivic
+homotopy category}, J. \'Ec. polytech. Math. \textbf{8} (2021), 533--583,
+\href{https://arxiv.org/abs/2005.10147}{arXiv:2005.10147}.
+
 \bibitem{DJK} F. D\'eglise, F. Jin and A. A. Khan, \emph{Fundamental classes in motivic
 homotopy theory}, J. Eur. Math. Soc. \textbf{23} (2021), 3935--3993,
 \href{https://arxiv.org/abs/1805.05920}{arXiv:1805.05920}.
-\bibitem{EHIK} E. Elmanto, M. Hoyois, R. Iwasa and S. Kelly, \emph{Milnor excision for
-motivic spectra}, J. Reine Angew. Math. \textbf{779} (2021), 223--235.
-\bibitem{Models} \emph{Closed-point support under regular blowups}, project manuscript,
-sections on the relative Riemann--Zariski space and proper modifications.
-\bibitem{MooreSpecialization} M. Feng and H. Yin, \emph{Specialization of the mod-\(2\) motivic Moore spectrum in mixed characteristic \((0,2)\) and absolute purity}, working draft, 7 December 2026.
+
+\bibitem{Druzhinin} A. Druzhinin, \emph{Strict homotopy invariance via compactified
+homotopies and correspondences, and fibres of essentially smooth schemes over one-dimensional
+base schemes}, \href{https://arxiv.org/abs/2108.01006}{arXiv:2108.01006}.
+
+\bibitem{DKO} A. Druzhinin, H. Kolderup and P. A. {\O}stv{\ae}r, \emph{The trivial fiber
+topology and framed motives over the integers},
+\href{https://arxiv.org/abs/2012.07365}{arXiv:2012.07365}.
+
+\bibitem{EHIKcdh} E. Elmanto, M. Hoyois, R. Iwasa and S. Kelly, \emph{Cdh descent, cdarc
+descent, and Milnor excision}, Math. Ann. \textbf{379} (2021), 1011--1045,
+\href{https://arxiv.org/abs/2002.11647}{arXiv:2002.11647}.
+
+\bibitem{EHIKmilnor} E. Elmanto, M. Hoyois, R. Iwasa and S. Kelly, \emph{Milnor excision for
+motivic spectra}, J. Reine Angew. Math. \textbf{779} (2021), 223--235,
+\href{https://arxiv.org/abs/2004.12098}{arXiv:2004.12098}.
+
+\bibitem{EHKSY} E. Elmanto, M. Hoyois, A. A. Khan, V. Sosnilo and M. Yakerson,
+\emph{Motivic infinite loop spaces}, Camb. J. Math. \textbf{9} (2021), 431--549,
+\href{https://arxiv.org/abs/1711.05248}{arXiv:1711.05248}.
+
 \bibitem{FS} M. Frankland and M. Spitzweck, \emph{Towards the dual motivic Steenrod algebra
 in positive characteristic}, Math. Z. (2026), \S8,
 \href{https://arxiv.org/abs/1711.05230}{arXiv:1711.05230}.
+
+\bibitem{Fuj02} K. Fujiwara, \emph{A proof of the absolute purity conjecture (after
+Gabber)}, in \emph{Algebraic geometry 2000, Azumino}, Adv. Stud. Pure Math. \textbf{36},
+Math. Soc. Japan, 2002, 153--183.
+
 \bibitem{GL} T. Geisser and M. Levine, \emph{The \(K\)-theory of fields in characteristic
 \(p\)}, Invent. Math. \textbf{139} (2000), 459--493.
+
+\bibitem{SGA5} A. Grothendieck et al., \emph{Cohomologie \(\ell\)-adique et fonctions \(L\)
+(SGA 5)}, Lecture Notes in Math. \textbf{589}, Springer, 1977.
+
+\bibitem{HW} C. Haesemeyer and C. A. Weibel, \emph{The Norm Residue Theorem in Motivic
+Cohomology}, Annals of Mathematics Studies \textbf{200}, Princeton University Press, 2019,
+\href{https://assets.press.princeton.edu/chapters/s13529.pdf}{Section 1.4}.
+
+\bibitem{HoyMorel} M. Hoyois, \emph{From algebraic cobordism to motivic cohomology},
+J. Reine Angew. Math. \textbf{702} (2015), 173--226,
+\href{https://arxiv.org/abs/1210.7182}{arXiv:1210.7182}.
+
+\bibitem{HoyFramed} M. Hoyois, \emph{The localization theorem for framed motivic spaces},
+Compos. Math. \textbf{157} (2021), 1--11,
+\href{https://arxiv.org/abs/1807.04253}{arXiv:1807.04253}.
+
+\bibitem{ILO14} L. Illusie, Y. Laszlo and F. Orgogozo, \emph{Travaux de Gabber sur
+l'uniformisation locale et la cohomologie \'etale des sch\'emas quasi-excellents},
+Ast\'erisque \textbf{363--364} (2014).
+
 \bibitem{Jin} F. Jin, \emph{Motivic absolute purity away from the characteristic},
 \href{https://arxiv.org/abs/2611.41079}{arXiv:2611.41079}.
+
 \bibitem{Pham} B. K. Pham, \emph{The integral identity conjecture in motivic homotopy theory},
 \href{https://arxiv.org/abs/2411.19699}{arXiv:2411.19699}.
+
 \bibitem{Res} Resolution Lean project (anonymous), \emph{An overview of the Resolution Lean
 project: statements and structure of the proofs}, \S2, Definition 2.1.4 and Theorem A.
 Materials released by B. Bhatt and J. Koll\'ar, December 2026,
-\href{https://www.math.ias.edu/~bhatt/resolutions/overview.pdf}{project overview}.
+\href{https://www.math.ias.edu/~bhatt/resolutions/overview-2026-12-07.pdf}{project overview}.
+
+\bibitem{RS25} O. R\"ondigs and M. Spitzweck, \emph{Stable homotopy groups of motivic
+spheres}, Open Book Ser. \textbf{6} (2025), Thm.~7.8,
+\href{https://doi.org/10.2140/obs.2025.6.197}{doi:10.2140/obs.2025.6.197}.
+
+\bibitem{RSO} O. R\"ondigs, M. Spitzweck and P. A. {\O}stv{\ae}r, \emph{The first stable
+homotopy groups of motivic spheres}, Ann. of Math. (2) \textbf{189} (2019), 1--74,
+\href{https://arxiv.org/abs/1604.00365}{arXiv:1604.00365}.
+
 \bibitem{Rondigs} O. R\"ondigs, \emph{The zeroth stable homotopy groups of motivic spheres
 over the integers}, \href{https://arxiv.org/abs/2610.03069}{arXiv:2610.03069}.
+
+\bibitem{Serre} J.-P. Serre, \emph{Galois Cohomology}, Springer Monographs in Mathematics,
+Springer-Verlag, Berlin, 1997,
+\href{https://doi.org/10.1007/978-3-642-59141-9}{doi:10.1007/978-3-642-59141-9}.
+
 \bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project},
 \href{https://stacks.math.columbia.edu/tag/081T}{Tag 081T},
-\href{https://stacks.math.columbia.edu/tag/0ASK}{Tag 0ASK} and
-\href{https://stacks.math.columbia.edu/tag/0A37}{Tag 0A37}.
+\href{https://stacks.math.columbia.edu/tag/0ASK}{Tag 0ASK},
+\href{https://stacks.math.columbia.edu/tag/0A37}{Tag 0A37} and
+\href{https://stacks.math.columbia.edu/tag/0F0V}{Tag 0F0V}.
+
 \bibitem{Temkin} M. Temkin, \emph{Relative Riemann--Zariski spaces},
 Israel J. Math. \textbf{185} (2011), 1--42,
 \href{https://arxiv.org/abs/0804.2843}{arXiv:0804.2843}.
+
+\bibitem{Voe} V. Voevodsky, \emph{On motivic cohomology with \(\mathbf Z/l\)-coefficients},
+Ann. of Math. (2) \textbf{174} (2011), 401--438,
+\href{https://arxiv.org/abs/0805.4430}{arXiv:0805.4430}.
+
+\bibitem{Models} \emph{Closed-point support under regular blowups}, project manuscript,
+sections on the relative Riemann--Zariski space and proper modifications.
 \end{thebibliography}
 \end{document}
